@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية | ASPIRE NATION</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar" id="sidebar">
+
+    <a href="dashboard.html" class="brand">
+      <span class="brand-mark">A</span>
+      <span>ASPIRE <b>NATION</b></span>
+    </a>
+
+    <div class="profile-mini">
+      <div class="avatar">N</div>
+      <div>
+        <strong>مرحباً، نور</strong>
+        <small>طالبة · عضو جديد</small>
+      </div>
+    </div>
+
+  
+
+        <p class="menu-title">القائمة الرئيسية</p>
+
+    <nav class="side-nav">
+      <a href="dashboard.html" class="nav-link active">⌂ <span>الرئيسية</span></a>
+      <a href="community.html" class="nav-link">◈ <span>المجتمع</span></a>
+      <a href="library.html" class="nav-link">▤ <span>المكتبة</span></a>
+      <a href="groups.html" class="nav-link">♧ <span>مجموعات الدراسة</span></a>
+      <a href="discover.html" class="nav-link">⌕ <span>اكتشف</span></a>
+      <a href="journey.html" class="nav-link">◇ <span>رحلتي</span></a>
+    </nav>
+
+    <p class="menu-title">حسابك</p>
+
+    <nav class="side-nav">
+      <a href="messages.html" class="nav-link">✉ <span>الرسائل</span></a>
+      <a href="notifications.html" class="nav-link">♧ <span>الإشعارات</span></a>
+      <a href="settings.html" class="nav-link">⚙ <span>الإعدادات</span></a>
+    </nav>
+
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-box">
+        <span>✦</span>
+        <strong>طموحك يستحق المزيد</strong>
+        <small>استكشف فرص التعلم والتطور.</small>
+      </div>
+      <a href="index.html" class="logout">↪ تسجيل الخروج</a>
+    </div>
+
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-content" id="home">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" placeholder="ابحث عن مواد، طلاب، مجموعات...">
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" title="الإشعارات">♧</button>
+        <button class="icon-btn" title="الرسائل">✉</button>
+        <div class="top-avatar">N</div>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+
+      <!-- الترحيب -->
+      <section class="welcome-card">
+        <div>
+          <span class="welcome-label">YOUR NEXT CHAPTER STARTS NOW</span>
+          <h1>أهلاً بعودتك، نور <span>✦</span></h1>
+          <p>كل يوم فرصة جديدة تتعلم فيها، تتواصل، وتقترب من طموحك.</p>
+          <a href="#community" class="welcome-btn">اكتشف مجتمعك ←</a>
+        </div>
+        <div class="welcome-emblem">A</div>
+      </section>
+
+      <!-- الإحصائيات -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">▤</span>
+          <small>المواد المحفوظة</small>
+          <strong>12</strong>
+          <span class="stat-note">ملف ومصدر تعليمي</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">♧</span>
+          <small>مجموعاتك</small>
+          <strong>04</strong>
+          <span class="stat-note">مجموعات دراسية</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">◇</span>
+          <small>أهدافك النشطة</small>
+          <strong>06</strong>
+          <span class="stat-note">خطوات نحو طموحك</span>
+        </div>
+      </section>
+
+      <div class="content-grid">
+
+        <!-- المنشورات -->
+        <section class="feed-section" id="community">
+
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">STUDENT COMMUNITY</span>
+              <h2>مساحة المجتمع</h2>
+            </div>
+            <button class="text-btn">عرض الكل ←</button>
+          </div>
+
+          <div class="create-post">
+            <div class="avatar">N</div>
+            <input id="postInput" type="text"
+              placeholder="شارك فكرة، سؤالاً، أو إنجازاً مع مجتمعك...">
+            <button id="publishPost">نشر</button>
+          </div>
+
+          <div id="postsContainer">
+
+            <article class="post-card">
+              <div class="post-header">
+                <div class="avatar avatar-gold">M</div>
+                <div class="post-user">
+                  <strong>محمد أحمد</strong>
+                  <small>طالب نظم معلومات · منذ 20 دقيقة</small>
+                </div>
+                <button class="more-btn">•••</button>
+              </div>
+
+              <p class="post-text">
+                إيه أفضل طريقة لتنظيم الوقت بين المحاضرات وتعلم مهارات جديدة؟
+                حابب أسمع تجاربكم وأفكاركم.
+              </p>
+
+              <div class="post-tags">
+                <span>#تنظيم_الوقت</span>
+                <span>#تطوير_الذات</span>
+              </div>
+
+              <div class="post-actions">
+                <button class="like-btn">♡ <span>إعجاب</span></button>
+                <button>◯ <span>تعليق</span></button>
+                <button>↗ <span>مشاركة</span></button>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="post-header">
+                <div class="avatar avatar-teal">S</div>
+                <div class="post-user">
+                  <strong>سارة محمود</strong>
+                  <small>طالبة تجارة · منذ ساعة</small>
+                </div>
+                <button class="more-btn">•••</button>
+              </div>
+
+              <p class="post-text">
+                بدأت أتعلم Excel بشكل عملي، وخلصت أول مشروع بسيط لتحليل
+                البيانات. البداية صغيرة لكن الاستمرار هو الأهم! ✨
+              </p>
+
+              <div class="post-tags">
+                <span>#Excel</span>
+                <span>#رحلة_التعلم</span>
+              </div>
+
+              <div class="post-actions">
+                <button class="like-btn">♡ <span>إعجاب</span></button>
+                <button>◯ <span>تعليق</span></button>
+                <button>↗ <span>مشاركة</span></button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- العمود الجانبي -->
+        <aside class="right-widgets">
+
+          <section class="widget" id="journey">
+            <div class="widget-heading">
+              <h3>رحلتك التعليمية</h3>
+              <span>◇</span>
+            </div>
+            <p class="widget-description">كل خطوة صغيرة تصنع فرقاً.</p>
+
+            <div class="progress-info">
+              <strong>تقدمك الأسبوعي</strong>
+              <span>65%</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+
+            <small class="progress-caption">استمر، أنت تتقدم بشكل رائع.</small>
+          </section>
+
+          <section class="widget" id="groups">
+            <div class="widget-heading">
+              <h3>مجموعات مقترحة</h3>
+              <span>♧</span>
+            </div>
+
+            <div class="suggestion">
+              <div class="group-icon">⌘</div>
+              <div>
+                <strong>مجتمع البرمجة</strong>
+                <small>طلاب ومهتمون بالبرمجة</small>
+              </div>
+              <button>+</button>
+            </div>
+
+            <div class="suggestion">
+              <div class="group-icon gold-bg">▤</div>
+              <div>
+                <strong>Excel & Data</strong>
+                <small>التعلم وتحليل البيانات</small>
+              </div>
+              <button>+</button>
+            </div>
+
+            <div class="suggestion">
+              <div class="group-icon teal-bg">◇</div>
+              <div>
+                <strong>رواد المستقبل</strong>
+                <small>الإدارة والقيادة</small>
+              </div>
+              <button>+</button>
+            </div>
+          </section>
+
+          <section class="widget" id="library">
+            <div class="widget-heading">
+              <h3>مساحة المعرفة</h3>
+              <span>▤</span>
+            </div>
+            <p class="widget-description">
+              اكتشف ملخصات وملفات ومصادر تساعدك في دراستك.
+            </p>
+            <a href="#library" class="library-link">استكشف المكتبة ←</a>
+          </section>
+
+        </aside>
+      </div>
+
+      <footer class="dashboard-footer">
+        ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE.
+      </footer>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="dashboard.js"></script>
+  <script src="https://jsdelivr.net"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
