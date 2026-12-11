@@ -1,0 +1,177 @@
+ 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإشعارات | ASPIRE NATION</title>
+  <link rel="stylesheet" href="notifications.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <h2>ASPIRE <span>NATION</span></h2>
+        <small>Where Ambition Meets Knowledge</small>
+      </div>
+      <button class="close-sidebar" id="closeSidebar" aria-label="إغلاق القائمة">×</button>
+    </div>
+
+    <div class="user-mini">
+      <div class="user-avatar">N</div>
+      <div class="user-info">
+        <strong>نورهان نادر</strong>
+        <span></span>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <nav class="navigation">
+      <p class="nav-title">القائمة الرئيسية</p>
+      <a href="dashboard.html"><span class="nav-icon">⌂</span> الرئيسية</a>
+      <a href="community.html"><span class="nav-icon">◉</span> المجتمع</a>
+      <a href="library.html"><span class="nav-icon">▤</span> المكتبة</a>
+      <a href="groups.html"><span class="nav-icon">♧</span> مجموعات الدراسة</a>
+      <a href="discover.html"><span class="nav-icon">⌕</span> اكتشف الطلاب</a>
+
+      <p class="nav-title">مساحتي الشخصية</p>
+      <a href="journey.html"><span class="nav-icon">◇</span> رحلتي</a>
+      <a href="profile.html"><span class="nav-icon">♙</span> الملف الشخصي</a>
+      <a href="messages.html"><span class="nav-icon">✉</span> الرسائل</a>
+      <a class="active" href="notifications.html">
+        <span class="nav-icon">♢</span> الإشعارات
+        <span class="nav-count" id="sidebarCount">5</span>
+      </a>
+
+      <p class="nav-title">الحساب</p>
+      <a href="settings.html"><span class="nav-icon">⚙</span> الإعدادات</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-card">
+        <div class="upgrade-icon">✦</div>
+        <strong>طموحك يستحق الأفضل</strong>
+        <p>استمر في التعلم، فكل خطوة تقربك من هدفك.</p>
+      </div>
+      <a href="help.html" class="help-link">؟ المساعدة والدعم</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="menu-button" id="menuButton" aria-label="فتح القائمة">☰</button>
+        <div>
+          <span class="breadcrumb">مساحتي الشخصية /</span>
+          <strong>الإشعارات</strong>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <button class="top-icon" title="تبديل المظهر" id="themeButton">☼</button>
+        <div class="top-user">
+          <div class="top-avatar">N</div>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">ابقَ على اطلاع</span>
+          <h1>الإشعارات <span class="heading-star">✦</span></h1>
+          <p>كل جديد في مجتمعك الدراسي ومسيرتك التعليمية في مكان واحد.</p>
+        </div>
+        <button class="mark-all-btn" id="markAllBtn">
+          <span>✓</span> تعليم الكل كمقروء
+        </button>
+      </div>
+
+      <section class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-icon gold-icon">♢</div>
+          <div><span>إجمالي الإشعارات</span><strong id="totalCount">8</strong></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon blue-icon">✉</div>
+          <div><span>غير المقروءة</span><strong id="unreadCount">5</strong></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon teal-icon">✓</div>
+          <div><span>تمت قراءتها</span><strong id="readCount">3</strong></div>
+        </div>
+      </section>
+
+      <section class="notifications-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>مركز الإشعارات</h2>
+            <p>تابع التحديثات والتفاعلات الجديدة.</p>
+          </div>
+          <button class="filter-toggle" id="filterToggle">☷ الفلاتر</button>
+        </div>
+
+        <div class="filter-area" id="filterArea">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active" data-filter="all">الكل <span id="allTabCount">8</span></button>
+            <button class="filter-tab" data-filter="unread">غير المقروءة</button>
+            <button class="filter-tab" data-filter="social">التفاعلات</button>
+            <button class="filter-tab" data-filter="study">الدراسة</button>
+            <button class="filter-tab" data-filter="messages">الرسائل</button>
+            <button class="filter-tab" data-filter="system">النظام</button>
+          </div>
+
+          <div class="extra-filters" id="extraFilters">
+            <div class="search-box">
+              <span>⌕</span>
+              <input type="search" id="searchInput" placeholder="ابحث في الإشعارات...">
+            </div>
+            <select id="dateFilter" aria-label="تصفية حسب التاريخ">
+              <option value="all">كل الأوقات</option>
+              <option value="today">اليوم</option>
+              <option value="week">آخر 7 أيام</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="notification-list" id="notificationList"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">♢</div>
+          <h3>لا توجد إشعارات هنا</h3>
+          <p>عندما يصلك إشعار جديد، ستجده في هذا المكان.</p>
+          <button id="resetFiltersBtn">عرض كل الإشعارات</button>
+        </div>
+
+        <div class="list-footer">
+          <span id="resultsText">عرض 8 إشعارات</span>
+          <button id="clearReadBtn">حذف الإشعارات المقروءة</button>
+        </div>
+
+      </section>
+
+      <footer class="page-footer">
+        <span>ASPIRE NATION</span>
+        <span>Where Ambition Meets Knowledge.</span>
+      </footer>
+
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script src="notifications.js"></script>
+</body>
+</html>
