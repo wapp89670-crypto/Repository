@@ -1,0 +1,404 @@
+
+:root {
+  --navy: #111E36;
+  --navy-light: #1C2E4B;
+  --gold: #D9B66F;
+  --teal: #28616A;
+  --white: #FFFFFF;
+  --bg: #F3F5FA;
+  --text: #172238;
+  --muted: #7D8797;
+  --border: #E4E8EF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}
+
+.topbar {
+  height: 82px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 900;
+  direction: ltr;
+}
+
+.brand b {
+  color: var(--gold);
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  border: 2px solid var(--gold);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.back-link {
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.page {
+  width: min(1150px, 90%);
+  margin: 55px auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.intro {
+  background: linear-gradient(145deg, var(--navy), #203653);
+  color: white;
+  border-radius: 24px;
+  padding: 55px 38px;
+  min-height: 680px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.intro::before,
+.intro::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(217, 182, 111, 0.2);
+  border-radius: 50%;
+  width: 330px;
+  height: 330px;
+  left: -150px;
+  top: -100px;
+}
+
+.intro::after {
+  width: 430px;
+  height: 430px;
+  left: -200px;
+  top: -150px;
+}
+
+.eyebrow,
+.mini-label {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.intro h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.5;
+  margin: 18px 0;
+}
+
+.intro h1 span {
+  color: var(--gold);
+}
+
+.intro > p {
+  color: #D0D8E5;
+  line-height: 2.1;
+  font-size: 15px;
+  max-width: 420px;
+}
+
+.benefits {
+  margin-top: 35px;
+  display: grid;
+  gap: 16px;
+  color: #E4E9F0;
+  font-size: 14px;
+}
+
+.benefits span {
+  color: var(--gold);
+  margin-left: 8px;
+}
+
+.brand-symbol {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  border-top: 1px solid rgba(217, 182, 111, 0.5);
+  padding-top: 12px;
+  align-self: center;
+}
+
+.brand-symbol span {
+  font-family: Georgia, serif;
+  font-size: 90px;
+  font-weight: bold;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.brand-symbol small {
+  letter-spacing: 5px;
+  color: white;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.form-side {
+  width: 100%;
+}
+
+.form-card {
+  background: var(--white);
+  padding: 38px;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(17, 30, 54, 0.07);
+}
+
+.form-heading {
+  margin-bottom: 27px;
+}
+
+.form-heading h2 {
+  font-size: 27px;
+  color: var(--navy);
+  margin: 8px 0;
+}
+
+.form-heading p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.field {
+  margin-bottom: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 13px;
+  background: #FAFBFD;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 182, 111, 0.13);
+  background: white;
+}
+
+.field input::placeholder {
+  color: #AAB1BD;
+}
+
+.two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-left: 65px;
+}
+
+.show-password {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--teal);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 15px;
+}
+
+.terms input {
+  accent-color: var(--teal);
+  width: 16px;
+  height: 16px;
+}
+
+.message {
+  font-size: 12px;
+  min-height: 20px;
+  margin-bottom: 8px;
+  color: #B33B3B;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 52px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.submit-btn span {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.submit-btn:hover {
+  background: var(--teal);
+  transform: translateY(-2px);
+}
+
+.login-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.login-note a {
+  color: var(--teal);
+  font-weight: 800;
+  margin-right: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+footer span {
+  color: var(--navy);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 850px) {
+  .page {
+    grid-template-columns: 1fr;
+    width: min(600px, 92%);
+    margin: 30px auto;
+    gap: 25px;
+  }
+
+  .intro {
+    min-height: auto;
+    padding: 35px 28px;
+  }
+
+  .brand-symbol {
+    display: none;
+  }
+
+  .form-card {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 15px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+
+  .back-link {
+    font-size: 11px;
+  }
+
+  .two-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .intro h1 {
+    font-size: 29px;
+  }
+
+  .form-heading h2 {
+    font-size: 23px;
+  }
+}
