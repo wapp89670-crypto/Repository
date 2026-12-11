@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرسائل | ASPIRE NATION</title>
+  <link rel="stylesheet" href="messages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <div>ASPIRE <span>NATION</span></div>
+    </div>
+
+    <div class="user-box">
+      <div class="avatar gold">N</div>
+      <div>
+        <strong>مرحباً، نور</strong>
+        <small>طالبة · عضو جديد</small>
+      </div>
+    </div>
+
+    <p class="nav-title">القائمة الرئيسية</p>
+
+    <nav class="side-nav">
+      <a href="dashboard.html">⌂ <span>الرئيسية</span></a>
+      <a href="community.html">◇ <span>المجتمع</span></a>
+      <a href="library.html">▤ <span>المكتبة</span></a>
+      <a href="groups.html">♧ <span>مجموعات الدراسة</span></a>
+      <a href="discover.html">⌕ <span>اكتشف</span></a>
+      <a href="journey.html">♢ <span>رحلتي</span></a>
+      <a href="profile.html">◎ <span>حسابي</span></a>
+      <a href="messages.html" class="active">✉ <span>الرسائل</span></a>
+      <a href="notifications.html">♧ <span>الإشعارات</span></a>
+      <a href="settings.html">⚙ <span>الإعدادات</span></a>
+    </nav>
+
+    <div class="sidebar-promo">
+      <div class="sparkle">✦</div>
+      <h3>طموحك يستحق المزيد</h3>
+      <p>تعلم وتواصل واصنع مستقبلك.</p>
+    </div>
+
+    <a href="index.html" class="logout">↩ تسجيل الخروج</a>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="top-title">ASPIRE NATION | الرسائل</div>
+
+      <div class="top-actions">
+        <button class="top-icon" title="الإشعارات">♧</button>
+        <button class="top-icon" title="الرسائل">✉</button>
+        <div class="avatar gold">N</div>
+      </div>
+    </header>
+
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">ASPIRE MESSAGING</span>
+          <h1>مساحة التواصل</h1>
+          <p>تواصل مع زملائك، وتبادل الأفكار، وابدأ محادثة جديدة.</p>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">＋ محادثة جديدة</button>
+      </div>
+
+      <div class="messages-layout">
+
+        <!-- قائمة المحادثات -->
+        <section class="chat-list-panel">
+
+          <div class="list-header">
+            <h2>المحادثات</h2>
+            <span class="message-count" id="messageCount">4</span>
+          </div>
+
+          <div class="chat-search">
+            <span>⌕</span>
+            <input type="text" id="chatSearch" placeholder="ابحث عن محادثة...">
+          </div>
+
+          <div class="filter-tabs">
+            <button class="filter active" data-filter="all">الكل</button>
+            <button class="filter" data-filter="unread">غير مقروءة</button>
+            <button class="filter" data-filter="groups">المجموعات</button>
+          </div>
+
+          <div class="conversation-list" id="conversationList">
+
+            <button class="conversation active"
+              data-id="ahmed"
+              data-name="أحمد محمد"
+              data-type="student"
+              data-unread="0">
+              <div class="avatar blue">A</div>
+              <div class="conversation-info">
+                <div class="conversation-top">
+                  <strong>أحمد محمد</strong>
+                  <small>10:42 ص</small>
+                </div>
+                <p>تمام، هبعتلك المصادر دلوقتي.</p>
+                <div class="conversation-bottom">
+                  <span class="online-dot"></span>
+                  <small>متصل الآن</small>
+                </div>
+              </div>
+              <span class="unread-badge"></span>
+            </button>
+
+            <button class="conversation"
+              data-id="sara"
+              data-name="سارة محمود"
+              data-type="student"
+              data-unread="2">
+              <div class="avatar pink">S</div>
+              <div class="conversation-info">
+                <div class="conversation-top">
+                  <strong>سارة محمود</strong>
+                  <small>أمس</small>
+                </div>
+                <p>شكراً جداً على المساعدة ❤️</p>
+                <div class="conversation-bottom">
+                  <small>إدارة أعمال</small>
+                </div>
+              </div>
+              <span class="unread-badge">2</span>
+            </button>
+
+            <button class="conversation"
+              data-id="programming"
+              data-name="مجتمع البرمجة"
+              data-type="group"
+              data-unread="3">
+              <div class="avatar teal">⌘</div>
+              <div class="conversation-info">
+                <div class="conversation-top">
+                  <strong>مجتمع البرمجة</strong>
+                  <small>9:15 ص</small>
+                </div>
+                <p>عمر: مين بدأ مشروع JavaScript؟</p>
+                <div class="conversation-bottom">
+                  <small>مجموعة · 84 عضواً</small>
+                </div>
+              </div>
+              <span class="unread-badge">3</span>
+            </button>
+
+            <button class="conversation"
+              data-id="mariam"
+              data-name="مريم علي"
+              data-type="student"
+              data-unread="0">
+              <div class="avatar purple">M</div>
+              <div class="conversation-info">
+                <div class="conversation-top">
+                  <strong>مريم علي</strong>
+                  <small>الإثنين</small>
+                </div>
+                <p>بالتوفيق في دراستك!</p>
+                <div class="conversation-bottom">
+                  <small>طالبة طب</small>
+                </div>
+              </div>
+              <span class="unread-badge"></span>
+            </button>
+
+          </div>
+
+          <div class="empty-search" id="emptySearch" hidden>
+            لا توجد محادثات مطابقة.
+          </div>
+
+        </section>
+
+        <!-- نافذة المحادثة -->
+        <section class="chat-window">
+
+          <div class="chat-header">
+            <div class="chat-person">
+              <div class="avatar blue" id="chatAvatar">A</div>
+              <div>
+                <h3 id="chatName">أحمد محمد</h3>
+                <p id="chatStatus"><span class="online-dot"></span> متصل الآن</p>
+              </div>
+            </div>
+
+            <div class="chat-tools">
+              <button title="بحث داخل المحادثة" id="insideSearchBtn">⌕</button>
+              <button title="معلومات المحادثة" id="infoBtn">ⓘ</button>
+              <button title="المزيد" id="moreBtn">⋮</button>
+            </div>
+          </div>
+
+          <div class="chat-date">اليوم</div>
+
+          <div class="chat-body" id="chatBody">
+
+            <div class="message received">
+              <div class="message-bubble">
+                أهلاً نور! عاملة إيه؟ 😊
+                <small>10:30 ص</small>
+              </div>
+            </div>
+
+            <div class="message sent">
+              <div class="message-bubble">
+                الحمد لله، كنت عايزة أسألك عن مصادر البرمجة.
+                <small>10:35 ص · ✓✓</small>
+              </div>
+            </div>
+
+            <div class="message received">
+              <div class="message-bubble">
+                أكيد، عندي شوية مصادر مفيدة جداً.
+                <small>10:40 ص</small>
+              </div>
+            </div>
+
+            <div class="message received">
+              <div class="message-bubble">
+                تمام، هبعتلك المصادر دلوقتي.
+                <small>10:42 ص</small>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="typing-indicator" id="typingIndicator" hidden>
+            يكتب الآن...
+          </div>
+
+          <form class="message-input-area" id="messageForm">
+            <button type="button" class="attach-btn" id="attachBtn" title="إرفاق ملف">＋</button>
+            <input type="file" id="fileInput" hidden>
+            <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+            <button type="button" class="emoji-btn" id="emojiBtn" title="إيموجي">☺</button>
+            <button type="submit" class="send-btn" title="إرسال">➤</button>
+          </form>
+
+          <div class="emoji-panel" id="emojiPanel" hidden>
+            <button type="button">😊</button>
+            <button type="button">❤️</button>
+            <button type="button">😂</button>
+            <button type="button">👍</button>
+            <button type="button">✨</button>
+            <button type="button">🔥</button>
+            <button type="button">😉</button>
+            <button type="button">🤔</button>
+            <button type="button">💥</button>
+            <button type="button">🥳</button>
+            <button type="button">🥺</button>
+          </div>
+
+        </section>
+
+      </div>
+
+      <footer class="page-footer">
+        ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE
+      </footer>
+
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="messages.js"></script>
+</body>
+</html>
