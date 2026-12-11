@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مجموعات الدراسة | ASPIRE NATION</title>
+  <link rel="stylesheet" href="groups.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">A</span>
+    <span>ASPIRE <b>NATION</b></span>
+  </a>
+
+  <div class="profile-mini">
+    <div class="avatar">N</div>
+    <div>
+      <strong>مرحباً، نور</strong>
+      <small>طالبة · عضو جديد</small>
+    </div>
+  </div>
+
+  <p class="menu-title">القائمة الرئيسية</p>
+
+  <nav class="side-nav">
+    <a class="nav-link" href="dashboard.html">⌂　الرئيسية</a>
+    <a class="nav-link" href="community.html">◇　المجتمع</a>
+    <a class="nav-link" href="library.html">▤　المكتبة</a>
+    <a class="nav-link active" href="groups.html">♧　مجموعات الدراسة</a>
+    <a class="nav-link" href="discover.html">⌕　اكتشف</a>
+    <a class="nav-link" href="journey.html">♢　رحلتي</a>
+    <a class="nav-link" href="profile.html">◎　حسابي</a>
+    <a class="nav-link" href="messages.html">✉　الرسائل</a>
+    <a class="nav-link" href="notifications.html">♧　الإشعارات</a>
+    <a class="nav-link" href="settings.html">⚙　الإعدادات</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="upgrade-box">
+      <span>✦</span>
+      <strong>طموحك يستحق المزيد</strong>
+      <small>تعلم وتعاون واصنع مستقبلك.</small>
+    </div>
+    <a class="logout" href="login.html">↪ تسجيل الخروج</a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input id="globalSearch" type="search"
+        placeholder="ابحث عن مجموعات أو تخصصات أو مواد...">
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" title="الرسائل">✉</button>
+      <button class="icon-btn" title="الإشعارات">♧</button>
+      <div class="top-avatar">N</div>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <!-- مقدمة الصفحة -->
+    <section class="groups-hero">
+      <div class="hero-text">
+        <span class="hero-label">ASPIRE STUDY COMMUNITY</span>
+        <h1>معاً نتعلم، <span>ومعاً ننجح.</span></h1>
+        <p>
+          انضم إلى مجتمع من الطلاب يشاركونك الطموح،
+          وتعاونوا على التعلم وتبادل المعرفة وتحقيق الأهداف.
+        </p>
+
+        <div class="hero-actions">
+          <button id="exploreGroups">استكشف المجموعات ↓</button>
+          <button class="outline-btn" id="openCreate">+ أنشئ مجموعة</button>
+        </div>
+      </div>
+
+      <div class="hero-symbol">A</div>
+    </section>
+
+    <!-- إحصائيات -->
+    <section class="group-stats">
+      <article class="stat-card">
+        <span class="stat-icon">♧</span>
+        <div><small>المجموعات المتاحة</small><strong>128</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">♙</span>
+        <div><small>الطلاب المشاركون</small><strong>3,450</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">◇</span>
+        <div><small>التخصصات</small><strong>25+</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">✦</span>
+        <div><small>مجموعات نشطة</small><strong>86</strong></div>
+      </article>
+    </section>
+
+    <!-- التصنيفات -->
+    <section class="categories-section" id="groupsArea">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">FIND YOUR COMMUNITY</span>
+          <h2>استكشف مجموعات الدراسة</h2>
+          <p>اختر المجال الذي يناسب اهتماماتك ودراستك.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">كل المجموعات</button>
+        <button class="filter-btn" data-filter="business">إدارة وأعمال</button>
+        <button class="filter-btn" data-filter="technology">تكنولوجيا وحاسبات</button>
+        <button class="filter-btn" data-filter="medical">القطاع الطبي</button>
+        <button class="filter-btn" data-filter="engineering">هندسة</button>
+        <button class="filter-btn" data-filter="humanities">علوم إنسانية</button>
+        <button class="filter-btn" data-filter="general">مجموعات عامة</button>
+      </div>
+
+      <div class="groups-heading">
+        <h2>مجموعات مقترحة لك</h2>
+        <select id="sortGroups">
+          <option value="popular">الأكثر نشاطاً</option>
+          <option value="members">الأكثر أعضاءً</option>
+          <option value="name">حسب الاسم</option>
+        </select>
+      </div>
+
+      <!-- بطاقات المجموعات -->
+      <div class="groups-grid" id="groupsGrid">
+
+        <article class="group-card" data-category="technology"
+          data-name="مجتمع البرمجة" data-members="840" data-popular="95">
+          <div class="group-card-top">
+            <div class="group-symbol technology">⌘</div>
+            <span class="group-status">نشطة الآن</span>
+          </div>
+          <span class="group-category">تكنولوجيا وحاسبات</span>
+          <h3>مجتمع البرمجة</h3>
+          <p>مجتمع يجمع محبي البرمجة وتطوير المواقع والتطبيقات وتبادل الخبرات والمشروعات.</p>
+          <div class="group-tags"><span>#Python</span><span>#Web</span><span>#Programming</span></div>
+          <div class="group-meta"><span>♙ 840 طالب</span><span>✦ نشاط مرتفع</span></div>
+          <button class="join-btn" data-group="مجتمع البرمجة">انضم للمجموعة ←</button>
+        </article>
+
+        <article class="group-card" data-category="business"
+          data-name="رواد إدارة الأعمال" data-members="620" data-popular="90">
+          <div class="group-card-top">
+            <div class="group-symbol business">◇</div>
+            <span class="group-status">نشطة الآن</span>
+          </div>
+          <span class="group-category">إدارة وأعمال</span>
+          <h3>رواد إدارة الأعمال</h3>
+          <p>ناقش الإدارة والتسويق وريادة الأعمال، وشارك أفكارك وتجاربك مع الطلاب.</p>
+          <div class="group-tags"><span>#Management</span><span>#Marketing</span></div>
+          <div class="group-meta"><span>♙ 620 طالب</span><span>✦ نشاط مرتفع</span></div>
+          <button class="join-btn" data-group="رواد إدارة الأعمال">انضم للمجموعة ←</button>
+        </article>
+
+        <article class="group-card" data-category="medical"
+          data-name="طلاب العلوم الطبية" data-members="510" data-popular="86">
+          <div class="group-card-top">
+            <div class="group-symbol medical">✚</div>
+            <span class="group-status">نشطة الآن</span>
+          </div>
+          <span class="group-category">القطاع الطبي</span>
+          <h3>طلاب العلوم الطبية</h3>
+          <p>مساحة للتعاون وتبادل المصادر والمناقشة بين طلاب المجالات الطبية والصحية.</p>
+          <div class="group-tags"><span>#Medicine</span><span>#Health</span></div>
+          <div class="group-meta"><span>♙ 510 طالب</span><span>✦ نشاط جيد</span></div>
+          <button class="join-btn" data-group="طلاب العلوم الطبية">انضم للمجموعة ←</button>
+        </article>
+
+        <article class="group-card" data-category="engineering"
+          data-name="ملتقى طلاب الهندسة" data-members="430" data-popular="80">
+          <div class="group-card-top">
+            <div class="group-symbol engineering">⚙</div>
+            <span class="group-status">نشطة الآن</span>
+          </div>
+          <span class="group-category">هندسة</span>
+          <h3>ملتقى طلاب الهندسة</h3>
+          <p>تعاون في المشروعات الهندسية وتبادل الخبرات والأفكار بين مختلف الأقسام.</p>
+          <div class="group-tags"><span>#Engineering</span><span>#Projects</span></div>
+          <div class="group-meta"><span>♙ 430 طالب</span><span>✦ نشاط جيد</span></div>
+          <button class="join-btn" data-group="ملتقى طلاب الهندسة">انضم للمجموعة ←</button>
+        </article>
+
+        <article class="group-card" data-category="humanities"
+          data-name="مجتمع العلوم الإنسانية" data-members="375" data-popular="76">
+          <div class="group-card-top">
+            <div class="group-symbol humanities">✎</div>
+            <span class="group-status">مجتمع مفتوح</span>
+          </div>
+          <span class="group-category">علوم إنسانية</span>
+          <h3>مجتمع العلوم الإنسانية</h3>
+          <p>للطلاب المهتمين باللغات والآداب والقانون والتاريخ والعلوم الاجتماعية.</p>
+          <div class="group-tags"><span>#Languages</span><span>#Humanities</span></div>
+          <div class="group-meta"><span>♙ 375 طالب</span><span>✦ نشاط جيد</span></div>
+          <button class="join-btn" data-group="مجتمع العلوم الإنسانية">انضم للمجموعة ←</button>
+        </article>
+
+        <article class="group-card" data-category="general"
+          data-name="رحلة التفوق الجامعي" data-members="970" data-popular="99">
+          <div class="group-card-top">
+            <div class="group-symbol general">✦</div>
+            <span class="group-status">نشطة الآن</span>
+          </div>
+          <span class="group-category">مجموعة عامة</span>
+          <h3>رحلة التفوق الجامعي</h3>
+          <p>مجموعة لكل الطلاب لتنظيم الوقت والمذاكرة وتبادل النصائح والتحفيز.</p>
+          <div class="group-tags"><span>#Study</span><span>#Success</span></div>
+          <div class="group-meta"><span>♙ 970 طالب</span><span>✦ نشاط مرتفع</span></div>
+          <button class="join-btn" data-group="رحلة التفوق الجامعي">انضم للمجموعة ←</button>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <span>⌕</span>
+        <h3>لم نعثر على مجموعات مطابقة</h3>
+        <p>جرب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً.</p>
+      </div>
+    </section>
+
+    <!-- دعوة لإنشاء مجموعة -->
+    <section class="create-banner">
+      <div>
+        <span>✦ CREATE YOUR COMMUNITY</span>
+        <h2>لديك فكرة لمجموعة دراسية؟</h2>
+        <p>ابدأ مجتمعك الخاص واجمع الطلاب الذين يشاركونك نفس الاهتمام.</p>
+      </div>
+      <button id="openCreateBottom">+ إنشاء مجموعة جديدة</button>
+    </section>
+
+    <footer class="page-footer">
+      ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE
+    </footer>
+
+  </div>
+</main>
+
+<!-- نافذة إنشاء مجموعة -->
+<div class="modal" id="createModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeCreate">×</button>
+    <span class="modal-icon">♧</span>
+    <h2>أنشئ مجموعتك الدراسية</h2>
+    <p>ابدأ مجتمعاً جديداً وادعُ الطلاب للانضمام إليه.</p>
+
+    <form id="createForm">
+      <label for="groupName">اسم المجموعة</label>
+      <input id="groupName" required maxlength="60"
+        placeholder="اكتب اسم المجموعة">
+
+      <label for="groupCategory">التخصص أو المجال</label>
+      <select id="groupCategory" required>
+        <option value="">اختر المجال</option>
+        <option value="business">إدارة وأعمال</option>
+        <option value="technology">تكنولوجيا وحاسبات</option>
+        <option value="medical">القطاع الطبي</option>
+        <option value="engineering">هندسة</option>
+        <option value="humanities">علوم إنسانية</option>
+        <option value="general">مجموعة عامة</option>
+      </select>
+
+      <label for="groupDescription">وصف المجموعة</label>
+      <textarea id="groupDescription" required maxlength="250"
+        placeholder="ما هدف المجموعة؟ ومن يمكنه الانضمام؟"></textarea>
+
+      <button type="submit" class="submit-btn">إنشاء المجموعة</button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة تأكيد الانضمام -->
+<div class="modal" id="joinModal">
+  <div class="modal-content small-modal">
+    <button class="modal-close" id="closeJoin">×</button>
+    <span class="modal-icon">✦</span>
+    <h2 id="joinTitle">الانضمام للمجموعة</h2>
+    <p id="joinMessage">هل تريد الانضمام إلى هذه المجموعة؟</p>
+    <button class="submit-btn" id="confirmJoin">تأكيد الانضمام</button>
+  </div>
+</div>
+
+<script src="groups.js"></script>
+</body>
+</html>
