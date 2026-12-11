@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اكتشف | ASPIRE NATION</title>
+  <link rel="stylesheet" href="discover.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <span class="brand-mark">A</span>
+    <span>ASPIRE <b>NATION</b></span>
+  </div>
+
+  <div class="profile-mini">
+    <div class="avatar">N</div>
+    <div><strong>مرحباً، نور</strong><small>طالبة · عضو جديد</small></div>
+  </div>
+
+  <p class="menu-title">القائمة الرئيسية</p>
+  <nav class="side-nav">
+    <a class="nav-link" href="dashboard.html">⌂ <span>الرئيسية</span></a>
+    <a class="nav-link" href="community.html">◇ <span>المجتمع</span></a>
+    <a class="nav-link" href="library.html">▤ <span>المكتبة</span></a>
+    <a class="nav-link" href="groups.html">♧ <span>مجموعات الدراسة</span></a>
+    <a class="nav-link active" href="discover.html">⌕ <span>اكتشف</span></a>
+    <a class="nav-link" href="journey.html">◇ <span>رحلتي</span></a>
+    <a class="nav-link" href="profile.html">◎ <span>حسابي</span></a>
+    <a class="nav-link" href="messages.html">✉ <span>الرسائل</span></a>
+    <a class="nav-link" href="notifications.html">♧ <span>الإشعارات</span></a>
+    <a class="nav-link" href="settings.html">⚙ <span>الإعدادات</span></a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="upgrade-box">
+      <span>✦</span>
+      <strong>عالمك مليء بالفرص</strong>
+      <small>اكتشف أشخاصاً وأفكاراً جديدة ووسّع آفاقك.</small>
+    </div>
+    <a class="logout" href="index.html">← تسجيل الخروج</a>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input id="globalSearch" type="search"
+        placeholder="ابحث عن طلاب أو جامعات أو تخصصات...">
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" title="الرسائل">✉</button>
+      <button class="icon-btn" title="الإشعارات">♧</button>
+      <div class="top-avatar">N</div>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <section class="discover-hero">
+      <div class="hero-text">
+        <span class="hero-label">ASPIRE DISCOVERY NETWORK</span>
+        <h1>عالمك أكبر من حدود جامعتك، <span>اكتشفه الآن.</span></h1>
+        <p>
+          تعرّف على طلاب من مختلف الجامعات والتخصصات،
+          واكتشف أشخاصاً يشاركونك الطموح والاهتمامات.
+        </p>
+        <button id="exploreStudents">اكتشف مجتمع الطلاب ←</button>
+      </div>
+      <div class="hero-symbol">A</div>
+    </section>
+
+    <section class="discover-stats">
+      <div class="stat-card">
+        <div class="stat-icon">♙</div>
+        <div><small>طلاب على المنصة</small><strong>12,850+</strong></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">▤</div>
+        <div><small>جامعة ومعهد</small><strong>120+</strong></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">◇</div>
+        <div><small>تخصص دراسي</small><strong>35+</strong></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✦</div>
+        <div><small>مجتمع طلابي</small><strong>250+</strong></div>
+      </div>
+    </section>
+
+    <section class="discover-section" id="studentsArea">
+      <div class="section-heading">
+        <span class="section-kicker">MEET YOUR PEOPLE</span>
+        <h2>اكتشف زملاء جدد</h2>
+        <p>كوّن علاقات تعليمية ومهنية مع طلاب من كل مكان.</p>
+      </div>
+
+      <div class="filters-panel">
+        <div class="filter-field">
+          <label for="universityFilter">الجامعة أو المعهد</label>
+          <select id="universityFilter">
+            <option value="all">كل الجامعات والمعاهد</option>
+            <option value="cairo">جامعة القاهرة</option>
+            <option value="alex">جامعة الإسكندرية</option>
+            <option value="mansoura">جامعة المنصورة</option>
+            <option value="ain">جامعة عين شمس</option>
+            <option value="delta">معاهد وجامعات أخرى</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="collegeFilter">الكلية أو المجال</label>
+          <select id="collegeFilter">
+            <option value="all">كل المجالات</option>
+            <option value="business">إدارة وأعمال</option>
+            <option value="engineering">هندسة</option>
+            <option value="medicine">طب وعلوم صحية</option>
+            <option value="computing">حاسبات وتكنولوجيا</option>
+            <option value="humanities">علوم إنسانية</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="yearFilter">الفرقة الدراسية</label>
+          <select id="yearFilter">
+            <option value="all">كل الفرق</option>
+            <option value="1">الفرقة الأولى</option>
+            <option value="2">الفرقة الثانية</option>
+            <option value="3">الفرقة الثالثة</option>
+            <option value="4">الفرقة الرابعة</option>
+            <option value="graduate">خريج</option>
+          </select>
+        </div>
+
+        <button id="resetFilters" class="reset-btn">إعادة ضبط</button>
+      </div>
+
+      <div class="results-heading">
+        <h3>طلاب قد يهمك التعرف عليهم</h3>
+        <select id="sortStudents">
+          <option value="suggested">الأكثر توافقاً</option>
+          <option value="name">حسب الاسم</option>
+        </select>
+      </div>
+
+      <div class="students-grid" id="studentsGrid">
+
+        <article class="student-card" data-name="أحمد محمد"
+          data-university="cairo" data-college="computing" data-year="3">
+          <div class="student-top">
+            <span class="online-dot">● متصل الآن</span>
+            <span class="student-avatar blue">A</span>
+          </div>
+          <h3>أحمد محمد</h3>
+          <p class="student-major">طالب حاسبات ومعلومات</p>
+          <div class="student-details">
+            <span>جامعة القاهرة</span><span>الفرقة الثالثة</span>
+          </div>
+          <div class="interest-tags"><span>Python</span><span>AI</span><span>Web</span></div>
+          <button class="connect-btn">＋ متابعة</button>
+        </article>
+
+        <article class="student-card" data-name="سارة محمود"
+          data-university="alex" data-college="business" data-year="2">
+          <div class="student-top">
+            <span class="online-dot offline">● غير متصل</span>
+            <span class="student-avatar pink">S</span>
+          </div>
+          <h3>سارة محمود</h3>
+          <p class="student-major">طالبة إدارة أعمال</p>
+          <div class="student-details">
+            <span>جامعة الإسكندرية</span><span>الفرقة الثانية</span>
+          </div>
+          <div class="interest-tags"><span>Marketing</span><span>Business</span></div>
+          <button class="connect-btn">＋ متابعة</button>
+        </article>
+
+        <article class="student-card" data-name="عمر خالد"
+          data-university="mansoura" data-college="engineering" data-year="4">
+          <div class="student-top">
+            <span class="online-dot">● متصل الآن</span>
+            <span class="student-avatar green">O</span>
+          </div>
+          <h3>عمر خالد</h3>
+          <p class="student-major">طالب هندسة</p>
+          <div class="student-details">
+            <span>جامعة المنصورة</span><span>الفرقة الرابعة</span>
+          </div>
+          <div class="interest-tags"><span>Projects</span><span>Design</span></div>
+          <button class="connect-btn">＋ متابعة</button>
+        </article>
+
+        <article class="student-card" data-name="مريم علي"
+          data-university="ain" data-college="medicine" data-year="2">
+          <div class="student-top">
+            <span class="online-dot">● متصل الآن</span>
+            <span class="student-avatar purple">M</span>
+          </div>
+          <h3>مريم علي</h3>
+          <p class="student-major">طالبة طب</p>
+          <div class="student-details">
+            <span>جامعة عين شمس</span><span>الفرقة الثانية</span>
+          </div>
+          <div class="interest-tags"><span>Medicine</span><span>Research</span></div>
+          <button class="connect-btn">＋ متابعة</button>
+        </article>
+
+        <article class="student-card" data-name="يوسف إبراهيم"
+          data-university="delta" data-college="business" data-year="2">
+          <div class="student-top">
+            <span class="online-dot offline">● غير متصل</span>
+            <span class="student-avatar gold">Y</span>
+          </div>
+          <h3>يوسف إبراهيم</h3>
+          <p class="student-major">طالب نظم معلومات إدارية</p>
+          <div class="student-details">
+            <span>معهد وجامعة أخرى</span><span>الفرقة الثانية</span>
+          </div>
+          <div class="interest-tags"><span>Excel</span><span>Data</span><span>SQL</span></div>
+          <button class="connect-btn">＋ متابعة</button>
+        </article>
+
+        <article class="student-card" data-name="ليلى حسن"
+          data-university="alex" data-college="humanities" data-year="graduate">
+          <div class="student-top">
+            <span class="online-dot">● متصل الآن</span>
+            <span class="student-avatar teal">L</span>
+          </div>
+          <h3>ليلى حسن</h3>
+          <p class="student-major">خريجة لغات وترجمة</p>
+          <div class="student-details">
+            <span>جامعة الإسكندرية</span><span>خريجة</span>
+          </div>
+          <div class="interest-tags"><span>Languages</span><span>Writing</span></div>
+          <button class="connect-btn">＋ متابعة</button>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <span>⌕</span>
+        <h3>لم نعثر على نتائج مطابقة</h3>
+        <p>جرّب تغيير كلمات البحث أو خيارات التصفية.</p>
+      </div>
+    </section>
+
+    <section class="suggestions-section">
+      <div class="section-heading">
+        <span class="section-kicker">EXPLORE MORE</span>
+        <h2>اكتشف مجالات جديدة</h2>
+        <p>مساحات تساعدك على التعلم والتواصل وتوسيع خبراتك.</p>
+      </div>
+
+      <div class="suggestions-grid">
+        <a href="groups.html" class="suggestion-card">
+          <span>♧</span><h3>مجموعات الدراسة</h3>
+          <p>انضم إلى طلاب يشاركونك نفس الاهتمامات.</p>
+          <b>اكتشف المجموعات ←</b>
+        </a>
+
+        <a href="library.html" class="suggestion-card">
+          <span>▤</span><h3>المواد التعليمية</h3>
+          <p>استكشف مصادر وملفات تعليمية متنوعة.</p>
+          <b>اذهب إلى المكتبة ←</b>
+        </a>
+
+        <a href="community.html" class="suggestion-card">
+          <span>◇</span><h3>المجتمع الطلابي</h3>
+          <p>شارك أفكارك وتعرف على تجارب الآخرين.</p>
+          <b>ادخل المجتمع ←</b>
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE
+    </footer>
+
+  </div>
+</main>
+
+<script src="discover.js"></script>
+</body>
+</html>
