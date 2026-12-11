@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المجتمع | ASPIRE NATION</title>
+  <link rel="stylesheet" href="community.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="community-app">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-mark">A</span>
+      <span>ASPIRE <b>NATION</b></span>
+    </a>
+
+    <div class="profile-mini">
+      <div class="avatar">N</div>
+      <div>
+        <strong>مرحباً، نور</strong>
+        <small>طالبة · عضو جديد</small>
+      </div>
+    </div>
+
+    <p class="menu-title">القائمة الرئيسية</p>
+
+    <nav class="side-nav">
+      <a href="dashboard.html" class="nav-link">⌂ <span>الرئيسية</span></a>
+      <a href="community.html" class="nav-link active">◈ <span>المجتمع</span></a>
+      <a href="library.html" class="nav-link">▤ <span>المكتبة</span></a>
+      <a href="groups.html" class="nav-link">♧ <span>مجموعات الدراسة</span></a>
+      <a href="discover.html" class="nav-link">⌕ <span>اكتشف</span></a>
+      <a href="journey.html" class="nav-link">◇ <span>رحلتي</span></a>
+    </nav>
+
+    <p class="menu-title">حسابك</p>
+    <nav class="side-nav">
+      <a href="messages.html" class="nav-link">✉ <span>الرسائل</span></a>
+      <a href="notifications.html" class="nav-link">♧ <span>الإشعارات</span></a>
+      <a href="settings.html" class="nav-link">⚙ <span>الإعدادات</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-box">
+        <span>✦</span>
+        <strong>طموحك يستحق المزيد</strong>
+        <small>استكشف فرص التعلم والتطور.</small>
+      </div>
+      <a href="index.html" class="logout">↪ تسجيل الخروج</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" placeholder="ابحث في مجتمع الطلاب...">
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn">♧</button>
+        <button class="icon-btn">✉</button>
+        <div class="top-avatar">N</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <section class="community-hero">
+        <div>
+          <span class="hero-label">ASPIRE STUDENT COMMUNITY</span>
+          <h1>هنا تبدأ <span>الأفكار</span> وتكبر الطموحات.</h1>
+          <p>مساحة تجمع الطلاب لتبادل المعرفة، مشاركة الإنجازات، وطرح الأسئلة.</p>
+        </div>
+        <div class="hero-mark">A</div>
+      </section>
+
+      <div class="page-title">
+        <div>
+          <span class="section-kicker">CONNECT · SHARE · GROW</span>
+          <h2>مجتمع الطلاب</h2>
+          <p>شارك أفكارك، وتعلم من تجارب الآخرين.</p>
+        </div>
+        <button class="write-btn" id="openComposer">＋ اكتب منشوراً</button>
+      </div>
+
+      <section class="community-layout">
+
+        <div class="feed-column">
+
+          <div class="feed-toolbar">
+            <div class="tabs">
+              <button class="tab active" data-filter="all">الكل</button>
+              <button class="tab" data-filter="question">أسئلة</button>
+              <button class="tab" data-filter="achievement">إنجازات</button>
+              <button class="tab" data-filter="discussion">نقاشات</button>
+            </div>
+
+            <select id="sortPosts" aria-label="ترتيب المنشورات">
+              <option value="new">الأحدث</option>
+              <option value="popular">الأكثر تفاعلاً</option>
+            </select>
+          </div>
+
+          <section class="composer" id="composer">
+            <div class="composer-heading">
+              <div class="avatar">N</div>
+              <div>
+                <strong>شارك مجتمعك أفكارك</strong>
+                <small>مساحتك للتعلم والتعبير والمشاركة.</small>
+              </div>
+            </div>
+
+            <textarea id="postText" placeholder="ماذا يدور في ذهنك اليوم؟ شارك سؤالاً أو فكرة أو إنجازاً..."></textarea>
+
+            <div class="composer-bottom">
+              <select id="postCategory" aria-label="تصنيف المنشور">
+                <option value="discussion">نقاش</option>
+                <option value="question">سؤال</option>
+                <option value="achievement">إنجاز</option>
+              </select>
+              <button id="publishPost">نشر المنشور ←</button>
+            </div>
+            <p id="composerMessage" aria-live="polite"></p>
+          </section>
+
+          <div class="posts-list" id="postsList">
+
+            <article class="post-card" data-category="question" data-likes="24">
+              <div class="post-header">
+                <div class="avatar avatar-gold">M</div>
+                <div class="post-author">
+                  <strong>محمد أحمد</strong>
+                  <small>نظم معلومات · منذ 20 دقيقة</small>
+                </div>
+                <span class="post-type">سؤال</span>
+                <button class="more-btn">•••</button>
+              </div>
+
+              <p class="post-content">
+                إيه أفضل طريقة لتنظيم الوقت بين المحاضرات وتعلم مهارات جديدة؟
+                حابب أسمع تجاربكم وأفكاركم.
+              </p>
+
+              <div class="post-tags">
+                <span>#تنظيم_الوقت</span>
+                <span>#تطوير_الذات</span>
+              </div>
+
+              <div class="post-footer">
+                <button class="like-btn">♡ <span>24</span> إعجاب</button>
+                <button class="comment-btn">◯ تعليق</button>
+                <button class="share-btn">↗ مشاركة</button>
+              </div>
+            </article>
+
+            <article class="post-card" data-category="achievement" data-likes="38">
+              <div class="post-header">
+                <div class="avatar avatar-teal">S</div>
+                <div class="post-author">
+                  <strong>سارة محمود</strong>
+                  <small>طالبة تجارة · منذ ساعة</small>
+                </div>
+                <span class="post-type achievement-type">إنجاز</span>
+                <button class="more-btn">•••</button>
+              </div>
+
+              <p class="post-content">
+                بدأت أتعلم Excel بشكل عملي، وخلصت أول مشروع بسيط لتحليل
+                البيانات. البداية صغيرة لكن الاستمرار هو الأهم! ✨
+              </p>
+
+              <div class="post-tags">
+                <span>#Excel</span>
+                <span>#رحلة_التعلم</span>
+              </div>
+
+              <div class="post-footer">
+                <button class="like-btn">♡ <span>38</span> إعجاب</button>
+                <button class="comment-btn">◯ تعليق</button>
+                <button class="share-btn">↗ مشاركة</button>
+              </div>
+            </article>
+
+            <article class="post-card" data-category="discussion" data-likes="16">
+              <div class="post-header">
+                <div class="avatar avatar-purple">A</div>
+                <div class="post-author">
+                  <strong>أحمد علي</strong>
+                  <small>طالب حاسبات · منذ ساعتين</small>
+                </div>
+                <span class="post-type discussion-type">نقاش</span>
+                <button class="more-btn">•••</button>
+              </div>
+
+              <p class="post-content">
+                هل تتفقون أن المشاريع العملية أهم من الاكتفاء بمشاهدة الدروس؟
+                شاركونا آراءكم وتجاربكم.
+              </p>
+
+              <div class="post-tags">
+                <span>#البرمجة</span>
+                <span>#التعلم_العملي</span>
+              </div>
+
+              <div class="post-footer">
+                <button class="like-btn">♡ <span>16</span> إعجاب</button>
+                <button class="comment-btn">◯ تعليق</button>
+                <button class="share-btn">↗ مشاركة</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <aside class="community-sidebar">
+
+          <section class="side-widget">
+            <h3>مساحة المجتمع</h3>
+            <p>مجتمع طلابي للتعلم والتعاون وتبادل الخبرات.</p>
+            <div class="community-stat">
+              <span>المنشورات المعروضة</span>
+              <strong id="postCount">03</strong>
+            </div>
+            <div class="community-stat">
+              <span>تصنيفات المشاركة</span>
+              <strong>03</strong>
+            </div>
+          </section>
+
+          <section class="side-widget">
+            <h3>المواضيع الرائجة</h3>
+            <a href="#" class="trend"><span>#</span> البرمجة <small>تعلم ومشاريع</small></a>
+            <a href="#" class="trend"><span>#</span> إدارة الوقت <small>تنظيم وتخطيط</small></a>
+            <a href="#" class="trend"><span>#</span> تحليل البيانات <small>مهارات تقنية</small></a>
+            <a href="#" class="trend"><span>#</span> تطوير الذات <small>نمو شخصي</small></a>
+          </section>
+
+          <section class="side-widget quote-widget">
+            <span>✦</span>
+            <h3>فكرة اليوم</h3>
+            <p>المعرفة تكبر عندما نتشاركها.</p>
+            <small>ASPIRE NATION</small>
+          </section>
+
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE.
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script src="community.js"></script>
+  <script src="https://jsdelivr.net"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
