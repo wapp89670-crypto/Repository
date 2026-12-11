@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | ASPIRE NATION</title>
+
+  <link rel="stylesheet" href="login.css">
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">A</span>
+    <span>ASPIRE <b>NATION</b></span>
+  </a>
+
+  <a href="index.html" class="back-link">← العودة للرئيسية</a>
+</header>
+
+<main class="login-layout">
+
+  <section class="welcome-panel">
+    <span class="eyebrow">WELCOME BACK TO ASPIRE</span>
+
+    <h1>مكانك<br> <span>لسه مستنيك.</span></h1>
+
+    <p>
+      ارجع لمجتمعك، وتابع رحلتك التعليمية،
+      واكتشف الفرص الجديدة اللي مستنياك.
+    </p>
+
+    <div class="welcome-points">
+      <div><span>✦</span> كمل من حيث توقفت</div>
+      <div><span>✦</span> تواصل مع مجتمعك الطلابي</div>
+      <div><span>✦</span> اقترب خطوة من أهدافك</div>
+    </div>
+
+    <div class="big-symbol">A</div>
+
+    <div class="panel-footer">
+      WHERE AMBITION MEETS KNOWLEDGE.
+    </div>
+  </section>
+
+  <section class="login-area">
+
+    <div class="login-card">
+
+      <div class="card-icon">A</div>
+
+      <span class="mini-label">YOUR SPACE IS WAITING</span>
+
+      <h2>أهلاً بعودتك!</h2>
+      <p class="description">سجل دخولك للعودة إلى عالم ASPIRE NATION.</p>
+
+      <form id="loginForm">
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="اكتب كلمة المرور"
+              required
+            >
+
+            <button type="button" id="togglePassword">
+              إظهار
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            <span>تذكرني</span>
+          </label>
+
+          <a href="javascript:void(0)" id="forgotPassword" onclick="openResetModal()" style="position: relative; z-index: 50; cursor: pointer;">نسيت كلمة المرور؟</a>
+        </div>
+
+        <p id="message" aria-live="polite"></p>
+
+        <button type="submit" class="login-btn">
+          تسجيل الدخول <span>←</span>
+        </button>
+
+      </form>
+
+      <div class="separator">
+        <span>أو</span>
+      </div>
+
+      <div class="create-account">
+        ليس لديك حساب حتى الآن؟
+        <a href="register.html">أنشئ حسابك</a>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>ASPIRE NATION</strong>
+  <p>Where Ambition Meets Knowledge.</p>
+</footer>
+
+<!-- نافذة استعادة كلمة المرور -->
+<div id="resetModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; z-index: 9999;">
+  <div style="background: #141824; border: 1px solid rgba(255,255,255,0.15); padding: 25px; border-radius: 16px; width: 90%; max-width: 400px; position: relative; color: #fff; text-align: right; font-family: 'Cairo', sans-serif;">
+    <button type="button" onclick="document.getElementById('resetModal').style.display='none'" style="position: absolute; top: 15px; left: 15px; background: none; border: none; color: #aaa; font-size: 20px; cursor: pointer;">✕</button>
+    <h3 style="margin-bottom: 8px;">استعادة كلمة المرور</h3>
+    <p id="modalDesc" style="font-size: 14px; color: #aaa; margin-bottom: 18px;">أدخل بريدك الإلكتروني للتحقق من حسابك.</p>
+
+    <div id="stepEmail">
+      <div class="field">
+        <label for="resetEmail">البريد الإلكتروني</label>
+        <input type="email" id="resetEmail" placeholder="example@email.com" style="width: 100%; padding: 10px; border-radius: 8px; margin-top: 5px;">
+      </div>
+      <button type="button" id="verifyEmailBtn" class="login-btn" style="margin-top: 15px; width: 100%;">تحقق من الحساب ←</button>
+    </div>
+
+    <div id="stepNewPass" style="display: none;">
+      <div class="field">
+        <label for="newPass">كلمة المرور الجديدة</label>
+        <input type="password" id="newPass" placeholder="8 أحرف أو أرقام على الأقل" style="width: 100%; padding: 10px; border-radius: 8px; margin-top: 5px;">
+      </div>
+      <div class="field" style="margin-top: 10px;">
+        <label for="confirmNewPass">تأكيد كلمة المرور الجديدة</label>
+        <input type="password" id="confirmNewPass" placeholder="أعد كتابة كلمة المرور" style="width: 100%; padding: 10px; border-radius: 8px; margin-top: 5px;">
+      </div>
+      <button type="button" id="savePassBtn" class="login-btn" style="margin-top: 15px; width: 100%;">حفظ ودخول ←</button>
+    </div>
+
+    <p id="modalMessage" style="margin-top: 12px; font-size: 14px;"></p>
+  </div>
+</div>
+
+<script>
+  function openResetModal() {
+    document.getElementById("resetModal").style.display = "flex";
+    document.getElementById("stepEmail").style.display = "block";
+    document.getElementById("stepNewPass").style.display = "none";
+    document.getElementById("modalMessage").textContent = "";
+    document.getElementById("modalDesc").textContent = "أدخل بريدك الإلكتروني للتحقق من حسابك.";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    if (togglePassword && passwordInput) {
+      togglePassword.addEventListener("click", function () {
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          togglePassword.textContent = "إخفاء";
+        } else {
+          passwordInput.type = "password";
+          togglePassword.textContent = "إظهار";
+        }
+      });
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    if (loginForm) {
+      loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          message.textContent = "من فضلك أدخل البريد الإلكتروني وكلمة المرور.";
+          return;
+        }
+        window.location.href = "dashboard.html";
+      });
+    }
+
+    const verifyBtn = document.getElementById("verifyEmailBtn");
+    const stepEmail = document.getElementById("stepEmail");
+    const stepNewPass = document.getElementById("stepNewPass");
+    const modalMessage = document.getElementById("modalMessage");
+    const modalDesc = document.getElementById("modalDesc");
+
+    if (verifyBtn) {
+      verifyBtn.addEventListener("click", function () {
+        const emailInput = document.getElementById("resetEmail").value.trim();
+        const savedUser = JSON.parse(localStorage.getItem("aspireUser"));
+
+        if (!emailInput || !emailInput.includes("@")) {
+          modalMessage.textContent = "من فضلك أدخل بريداً إلكترونياً صحيحاً.";
+          modalMessage.style.color = "#ff6b6b";
+          return;
+        }
+
+        if (savedUser && savedUser.email !== emailInput) {
+          modalMessage.textContent = "هذا البريد الإلكتروني غير مسجل لدينا.";
+          modalMessage.style.color = "#ff6b6b";
+          return;
+        }
+
+        modalMessage.textContent = "";
+        stepEmail.style.display = "none";
+        stepNewPass.style.display = "block";
+        modalDesc.textContent = "تم التحقق! أنشئ كلمة المرور الجديدة.";
+      });
+    }
+
+    const savePassBtn = document.getElementById("savePassBtn");
+    if (savePassBtn) {
+      savePassBtn.addEventListener("click", function () {
+        const newPass = document.getElementById("newPass").value;
+        const confirmNewPass = document.getElementById("confirmNewPass").value;
+
+        if (newPass.length < 8) {
+          modalMessage.textContent = "كلمة المرور يجب أن تكون 8 أحرف أو أرقام على الأقل.";
+          modalMessage.style.color = "#ff6b6b";
+          return;
+        }
+
+        if (newPass !== confirmNewPass) {
+          modalMessage.textContent = "كلمتا المرور غير متطابقتين.";
+          modalMessage.style.color = "#ff6b6b";
+          return;
+        }
+
+        let savedUser = JSON.parse(localStorage.getItem("aspireUser")) || {};
+        savedUser.password = newPass;
+        localStorage.setItem("aspireUser", JSON.stringify(savedUser));
+
+        modalMessage.textContent = "تم تحديث كلمة المرور بنجاح! جاري الدخول...";
+        modalMessage.style.color = "#51cf66";
+
+        setTimeout(function () {
+          window.location.href = "dashboard.html";
+        }, 1000);
+      });
+    }
+  });
+</script>
+<script src="https://jsdelivr.net"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
