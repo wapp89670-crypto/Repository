@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASPIRE NATION | Admin Center</title>
+<style>
+:root{
+--navy:#111e36;--navy2:#1b2d4c;--gold:#d9b66f;
+--teal:#28616a;--bg:#f3f5f9;--card:#fff;
+--text:#202b3d;--muted:#8290a4;--border:#e7ebf1;
+--red:#d94b59;--green:#249b72;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+body.dark{--bg:#101827;--card:#19263a;--text:#f1f4fa;--muted:#a5b0c2;--border:#2a3a52;--navy:#0b1423}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--navy);color:white;padding:24px 16px;display:flex;flex-direction:column;position:fixed;right:0;top:0;bottom:0;z-index:10;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid #ffffff20}
+.brand-logo{width:43px;height:43px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;border-radius:13px;font-size:25px;font-weight:bold}
+.brand h2{font-size:15px;letter-spacing:.5px}
+.brand small{color:var(--gold);font-size:9px;letter-spacing:2px}
+.admin-card{display:flex;align-items:center;gap:12px;padding:22px 8px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#d9b66f25;color:var(--gold);display:grid;place-items:center;font-size:22px}
+.admin-card strong{font-size:13px}.admin-card small{display:block;color:#aeb9c9;font-size:10px;margin-top:5px}
+.nav-title{font-size:10px;color:#91a0b6;padding:13px 10px 8px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#d2d9e5;text-decoration:none;font-size:13px;margin:3px 0;transition:.2s}
+.nav-link:hover,.nav-link.active{background:#ffffff15;color:var(--gold)}
+.nav-link b{width:20px;text-align:center;font-size:17px;font-weight:normal}
+.sidebar-bottom{margin-top:auto;padding-top:20px}
+.demo-note{background:#ffffff10;padding:12px;border-radius:10px;font-size:11px;color:#c4d0df;line-height:1.8}
+.logout{margin-top:12px;width:100%;padding:11px;border:1px solid #ffffff30;background:transparent;color:white;border-radius:8px}
+.main{margin-right:255px;width:calc(100% - 255px);padding:25px 30px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.topbar h1{font-size:23px}.topbar p{color:var(--muted);font-size:12px;margin-top:7px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{width:39px;height:39px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;font-size:18px}
+.admin-chip{background:var(--card);padding:9px 13px;border-radius:10px;font-size:12px}
+.menu-btn{display:none}
+.section{display:none;animation:show .25s ease}
+.section.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.banner{background:linear-gradient(110deg,#111e36,#28616a);border-radius:17px;padding:28px 30px;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;margin-bottom:25px}
+.banner small{color:var(--gold);letter-spacing:2px;font-size:10px}
+.banner h2{font-size:22px;margin:12px 0}
+.banner p{font-size:12px;color:#d3dce8}
+.crown{font-size:65px;color:var(--gold);opacity:.85;padding:0 20px}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:24px 0 15px;gap:10px}
+.heading h2{font-size:18px}.heading p{font-size:11px;color:var(--muted);margin-top:6px}
+.live{font-size:10px;color:var(--green);background:#249b7215;padding:8px 11px;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat,.panel{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px}
+.stat-icon{width:39px;height:39px;border-radius:11px;background:#d9b66f20;color:#b68c3d;display:grid;place-items:center;font-size:20px;margin-bottom:13px}
+.stat p{font-size:12px;color:var(--muted)}
+.stat h3{font-size:25px;margin:9px 0 5px}
+.stat small{font-size:10px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.25fr 1fr;gap:15px;margin-top:16px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.panel-title h3{font-size:15px}.panel-title small{font-size:10px;color:var(--muted)}
+.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.activity:last-child{border:0}
+.activity-icon{width:34px;height:34px;border-radius:10px;background:#28616a15;color:var(--teal);display:grid;place-items:center}
+.activity strong{font-size:12px}.activity p{font-size:11px;color:var(--muted);margin-top:5px}
+.activity time{margin-right:auto;color:var(--muted);font-size:10px}
+.progress-row{margin:17px 0}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px}
+.progress{height:7px;background:var(--border);border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);border-radius:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input,.toolbar select{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:11px 13px;font-size:12px;outline:none}
+.toolbar input{flex:1;min-width:180px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:right;padding:14px 11px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted);font-weight:normal;background:var(--bg)}
+td{color:var(--text)}
+.person{display:flex;align-items:center;gap:9px}
+.person-avatar{width:32px;height:32px;border-radius:50%;background:#28616a20;color:var(--teal);display:grid;place-items:center}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#249b7218;color:var(--green)}
+.status.off{background:#d94b5918;color:var(--red)}
+.action-btn{border:0;border-radius:7px;padding:7px 10px;font-size:10px;margin:2px}
+.primary{background:var(--navy);color:white}
+.soft{background:#28616a15;color:var(--teal)}
+.danger{background:#d94b5918;color:var(--red)}
+.gold-btn{background:var(--gold);color:#202b3d;border:0;border-radius:8px;padding:10px 14px;font-size:11px}
+.cards-list{display:grid;gap:12px}
+.item-card{border:1px solid var(--border);border-radius:11px;padding:15px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.item-symbol{width:39px;height:39px;border-radius:10px;background:#d9b66f20;color:#b68c3d;display:grid;place-items:center;font-size:19px}
+.item-info{flex:1;min-width:150px}
+.item-info strong{font-size:13px}.item-info p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.7}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+.chart{height:220px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:20px 5px 0}
+.bar-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;flex:1}
+.bar{width:min(35px,80%);background:linear-gradient(#d9b66f,#28616a);border-radius:7px 7px 2px 2px;min-height:5px}
+.bar-col small{font-size:10px;color:var(--muted)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--border);gap:10px}
+.setting-row p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.7}
+.footer{text-align:center;padding:30px;color:var(--muted);font-size:10px;line-height:2}
+.toast{position:fixed;bottom:22px;left:22px;background:var(--navy);color:white;padding:13px 18px;border-radius:10px;font-size:12px;opacity:0;transform:translateY(15px);transition:.25s;z-index:30;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:#07101dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+.modal.show{display:flex}
+.modal-box{background:var(--card);color:var(--text);padding:23px;border-radius:14px;width:min(450px,100%);max-height:85vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-head button{border:0;background:transparent;color:var(--text);font-size:23px}
+.modal-box p{font-size:12px;line-height:2;color:var(--muted);white-space:pre-wrap}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.sidebar{transform:translateX(100%);transition:.25s;width:270px}
+.sidebar.open{transform:translateX(0)}
+.main{margin-right:0;width:100%;padding:18px 14px}
+.menu-btn{display:inline-block}
+.topbar h1{font-size:18px}.topbar p{font-size:10px}
+.columns{grid-template-columns:1fr}
+.banner{padding:22px 18px}.banner h2{font-size:18px}.crown{font-size:45px}
+.admin-chip{display:none}
+}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:13px}.stat h3{font-size:21px}.stat p{font-size:10px}.banner p{line-height:1.8}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">A</div>
+    <div><h2>ASPIRE NATION</h2><small>ADMIN CONTROL</small></div>
+  </div>
+  <div class="admin-card">
+    <div class="avatar">♛</div>
+    <div><strong>مديرة المنصة</strong><small>Super Administrator</small></div>
+  </div>
+
+  <div class="nav-title">القائمة الرئيسية</div>
+  <nav>
+    <a class="nav-link active" href="#overview" data-page="overview"><b>▦</b> الرئيسية</a>
+    <a class="nav-link" href="#students" data-page="students"><b>♙</b> إدارة الطلاب</a>
+    <a class="nav-link" href="#posts" data-page="posts"><b>▤</b> إدارة المنشورات</a>
+    <a class="nav-link" href="#reports" data-page="reports"><b>⚑</b> البلاغات</a>
+    <a class="nav-link" href="#groups" data-page="groups"><b>♧</b> مجموعات الدراسة</a>
+    <a class="nav-link" href="#support" data-page="support"><b>✉</b> طلبات الدعم</a>
+    <a class="nav-link" href="#analytics" data-page="analytics"><b>▥</b> الإحصائيات</a>
+  </nav>
+  <div class="nav-title">إعدادات الإدارة</div>
+  <nav>
+    <a class="nav-link" href="#settings" data-page="settings"><b>⚙</b> إعدادات المنصة</a>
+    <a class="nav-link" href="dashboard.html"><b>↗</b> العودة للمنصة</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="demo-note">● وضع تجريبي<br>البيانات الحالية محفوظة محليًا على هذا الجهاز.</div>
+    <button class="logout" id="logoutBtn">↪ تسجيل الخروج</button>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+    <div><h1 id="pageTitle">لوحة تحكم الإدارة</h1><p>إدارة ومتابعة مجتمع ASPIRE NATION</p></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" title="تغيير المظهر">◐</button>
+    <button class="icon-btn" id="notifyBtn" title="التنبيهات">♧</button>
+    <div class="admin-chip">👑 الإدارة</div>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section class="section active" id="overview">
+  <div class="banner">
+    <div><small>ADMINISTRATION CENTER</small><h2>مرحبًا بكِ في مركز التحكم</h2><p>من هنا يمكنك متابعة وإدارة مجتمعك الطلابي.</p></div>
+    <div class="crown">♛</div>
+  </div>
+  <div class="heading"><div><h2>نظرة عامة</h2><p>ملخص المنصة في مكان واحد</p></div><span class="live">● بيانات تجريبية</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-icon">♙</div><p>إجمالي الطلاب</p><h3 id="statStudents">0</h3><small>حسابات في النموذج التجريبي</small></div>
+    <div class="stat"><div class="stat-icon">◉</div><p>الطلاب النشطون</p><h3 id="statActive">0</h3><small>حسابات نشطة</small></div>
+    <div class="stat"><div class="stat-icon">▤</div><p>المنشورات</p><h3 id="statPosts">0</h3><small>منشورات تجريبية</small></div>
+    <div class="stat"><div class="stat-icon">⚑</div><p>البلاغات المعلقة</p><h3 id="statReports">0</h3><small>تحتاج إلى مراجعة</small></div>
+  </div>
+  <div class="columns">
+    <div class="panel"><div class="panel-title"><h3>آخر النشاطات</h3><small>سجل تجريبي</small></div><div id="activityList"></div></div>
+    <div class="panel"><div class="panel-title"><h3>مؤشرات المنصة</h3><small>بيانات توضيحية</small></div>
+      <div class="progress-row"><div class="progress-label"><span>تفاعل الطلاب</span><strong>85%</strong></div><div class="progress"><span style="width:85%"></span></div></div>
+      <div class="progress-row"><div class="progress-label"><span>المحتوى التعليمي</span><strong>72%</strong></div><div class="progress"><span style="width:72%"></span></div></div>
+      <div class="progress-row"><div class="progress-label"><span>نشاط المجموعات</span><strong>91%</strong></div><div class="progress"><span style="width:91%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="section" id="students">
+  <div class="heading"><div><h2>إدارة الطلاب</h2><p>عرض ومراجعة الحسابات التجريبية</p></div></div>
+  <div class="panel">
+    <div class="toolbar"><input id="studentSearch" placeholder="ابحثي باسم الطالب أو الجامعة..."><select id="studentFilter"><option value="all">كل الحسابات</option><option value="active">نشط</option><option value="blocked">موقوف</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>الطالب</th><th>الجامعة</th><th>التخصص</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="section" id="posts">
+  <div class="heading"><div><h2>إدارة المنشورات</h2><p>مراجعة المحتوى المنشور في المجتمع</p></div></div>
+  <div class="panel"><div class="toolbar"><input id="postSearch" placeholder="ابحثي في المنشورات..."><select id="postFilter"><option value="all">كل المنشورات</option><option value="visible">ظاهرة</option><option value="hidden">مخفية</option></select></div><div class="cards-list" id="postsList"></div></div>
+</section>
+
+<!-- REPORTS -->
+<section class="section" id="reports">
+  <div class="heading"><div><h2>البلاغات</h2><p>مراجعة البلاغات واتخاذ الإجراء المناسب</p></div></div>
+  <div class="panel"><div class="cards-list" id="reportsList"></div></div>
+</section>
+
+<!-- GROUPS -->
+<section class="section" id="groups">
+  <div class="heading"><div><h2>مجموعات الدراسة</h2><p>متابعة المجموعات الطلابية</p></div></div>
+  <div class="panel"><div class="cards-list" id="groupsList"></div></div>
+</section>
+
+<!-- SUPPORT -->
+<section class="section" id="support">
+  <div class="heading"><div><h2>طلبات الدعم</h2><p>الرسائل المحفوظة من صفحة المساعدة على هذا الجهاز</p></div></div>
+  <div class="panel"><div class="cards-list" id="supportList"></div></div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="section" id="analytics">
+  <div class="heading"><div><h2>إحصائيات المنصة</h2><p>مؤشرات تجريبية وليست بيانات مستخدمين حقيقية</p></div></div>
+  <div class="panel"><div class="panel-title"><h3>نشاط المجتمع خلال الأسبوع</h3><small>رسم توضيحي</small></div>
+    <div class="chart">
+      <div class="bar-col"><div class="bar" style="height:45%"></div><small>السبت</small></div>
+      <div class="bar-col"><div class="bar" style="height:70%"></div><small>الأحد</small></div>
+      <div class="bar-col"><div class="bar" style="height:55%"></div><small>الاثنين</small></div>
+      <div class="bar-col"><div class="bar" style="height:90%"></div><small>الثلاثاء</small></div>
+      <div class="bar-col"><div class="bar" style="height:65%"></div><small>الأربعاء</small></div>
+      <div class="bar-col"><div class="bar" style="height:80%"></div><small>الخميس</small></div>
+      <div class="bar-col"><div class="bar" style="height:35%"></div><small>الجمعة</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="section" id="settings">
+  <div class="heading"><div><h2>إعدادات المنصة</h2><p>التحكم في مظهر لوحة الإدارة</p></div></div>
+  <div class="panel">
+    <div class="setting-row"><div><strong>المظهر الليلي</strong><p>تغيير مظهر لوحة الإدارة بين الفاتح والداكن.</p></div><button class="gold-btn" id="settingsTheme">تغيير المظهر</button></div>
+    <div class="setting-row"><div><strong>بيانات الإدارة</strong><p>هذه نسخة تجريبية. لا يوجد تسجيل دخول آمن أو صلاحيات متصلة بخادم بعد.</p></div><span class="status">نموذج تجريبي</span></div>
+    <div class="setting-row"><div><strong>إعادة ضبط بيانات العرض</strong><p>إرجاع بيانات الطلاب والمنشورات والبلاغات التجريبية لحالتها الأولى.</p></div><button class="action-btn danger" id="resetBtn">إعادة الضبط</button></div>
+  </div>
+</section>
+
+<div class="footer"><strong>ASPIRE NATION</strong><br>Where Ambition Meets Knowledge.<br>Administration Center • Demo Version</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">التفاصيل</h3><button id="closeModal">×</button></div><div id="modalContent"></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initial={
+students:[
+{id:1,name:"سارة أحمد",university:"جامعة القاهرة",major:"هندسة حاسبات",active:true},
+{id:2,name:"مريم محمد",university:"جامعة المنصورة",major:"طب بشري",active:true},
+{id:3,name:"عمر خالد",university:"جامعة عين شمس",major:"علوم حاسب",active:false},
+{id:4,name:"ندى محمود",university:"جامعة الإسكندرية",major:"إدارة أعمال",active:true},
+{id:5,name:"يوسف علي",university:"جامعة الزقازيق",major:"هندسة",active:true}
+],
+posts:[
+{id:1,name:"سارة أحمد",text:"هل يوجد ملخص لمادة البرمجة بلغة Python؟ أتمنى مشاركة المصادر المفيدة.",visible:true},
+{id:2,name:"عمر خالد",text:"شاركونا أفضل طرق تنظيم الوقت قبل الامتحانات.",visible:true},
+{id:3,name:"مريم محمد",text:"تم رفع ملف مراجعة للمادة، بالتوفيق للجميع.",visible:false}
+],
+reports:[
+{id:1,from:"طالب مجهول",reason:"منشور غير مناسب",details:"تم الإبلاغ عن محتوى يحتاج إلى مراجعة الإدارة.",done:false},
+{id:2,from:"طالبة",reason:"مشكلة في حساب",details:"الطالبة لا تستطيع الوصول إلى حسابها.",done:false}
+],
+groups:[
+{id:1,name:"مجموعة تعلم Python",field:"برمجة وتكنولوجيا",members:120},
+{id:2,name:"مجموعة طلاب الطب",field:"طب وعلوم صحية",members:85},
+{id:3,name:"مجموعة إدارة الأعمال",field:"إدارة واقتصاد",members:64}
+],
+activities:[
+{icon:"♙",title:"انضمام طالب جديد",desc:"تم إنشاء حساب تجريبي جديد."},
+{icon:"▤",title:"منشور جديد",desc:"تمت إضافة منشور للمجتمع."},
+{icon:"⚑",title:"بلاغ جديد",desc:"هناك بلاغ يحتاج للمراجعة."}
+]
+};
+function loadData(){
+try{
+const saved=JSON.parse(localStorage.getItem("aspireAdminDemo"));
+if(saved&&saved.students&&saved.posts&&saved.reports&&saved.groups)return saved;
+}catch(e){}
+return JSON.parse(JSON.stringify(initial));
+}
+let data=loadData();
+function save(){localStorage.setItem("aspireAdminDemo",JSON.stringify(data));}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400);}
+function openModal(title,content){$("modalTitle").textContent=title;$("modalContent").innerHTML=content;$("modal").classList.add("show");}
+function closeModal(){$("modal").classList.remove("show");}
+$("closeModal").onclick=closeModal;
+$("modal").onclick=e=>{if(e.target===$("modal"))closeModal();};
+
+const titles={overview:"لوحة تحكم الإدارة",students:"إدارة الطلاب",posts:"إدارة المنشورات",reports:"البلاغات",groups:"مجموعات الدراسة",support:"طلبات الدعم",analytics:"إحصائيات المنصة",settings:"إعدادات المنصة"};
+function go(page){
+document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));
+document.querySelectorAll(".nav-link[data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===page));
+$("pageTitle").textContent=titles[page]||"لوحة الإدارة";
+$("sidebar").classList.remove("open");
+history.replaceState(null,"","#"+page);
+if(page==="support")renderSupport();
+}
+document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.dataset.page);}));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+
+function renderOverview(){
+$("statStudents").textContent=data.students.length;
+$("statActive").textContent=data.students.filter(s=>s.active).length;
+$("statPosts").textContent=data.posts.length;
+$("statReports").textContent=data.reports.filter(r=>!r.done).length;
+$("activityList").innerHTML=data.activities.map(a=>`<div class="activity"><div class="activity-icon">${safe(a.icon)}</div><div><strong>${safe(a.title)}</strong><p>${safe(a.desc)}</p></div><time>حديثًا</time></div>`).join("");
+}
+function renderStudents(){
+let q=$("studentSearch").value.toLowerCase(),f=$("studentFilter").value;
+let list=data.students.filter(s=>(s.name+" "+s.university+" "+s.major).toLowerCase().includes(q)&&(f==="all"||(f==="active"&&s.active)||(f==="blocked"&&!s.active)));
+$("studentsTable").innerHTML=list.length?list.map(s=>`<tr>
+<td><div class="person"><div class="person-avatar">♙</div><strong>${safe(s.name)}</strong></div></td>
+<td>${safe(s.university)}</td><td>${safe(s.major)}</td>
+<td><span class="status ${s.active?"":"off"}">${s.active?"نشط":"موقوف"}</span></td>
+<td><button class="action-btn soft" onclick="studentDetails(${s.id})">عرض</button><button class="action-btn ${s.active?"danger":"primary"}" onclick="toggleStudent(${s.id})">${s.active?"إيقاف":"تفعيل"}</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">لا توجد نتائج مطابقة.</td></tr>';
+}
+window.studentDetails=id=>{let s=data.students.find(x=>x.id===id);if(s)openModal("بيانات الطالب",`<p>الاسم: ${safe(s.name)}<br>الجامعة: ${safe(s.university)}<br>التخصص: ${safe(s.major)}<br>الحالة: ${s.active?"نشط":"موقوف"}</p>`);};
+window.toggleStudent=id=>{let s=data.students.find(x=>x.id===id);if(!s)return;s.active=!s.active;save();renderAll();toast(s.active?"تم تفعيل الحساب في النموذج":"تم إيقاف الحساب في النموذج");};
+$("studentSearch").oninput=renderStudents;$("studentFilter").onchange=renderStudents;
+
+function renderPosts(){
+let q=$("postSearch").value.toLowerCase(),f=$("postFilter").value;
+let list=data.posts.filter(p=>p.text.toLowerCase().includes(q)&&(f==="all"||(f==="visible"&&p.visible)||(f==="hidden"&&!p.visible)));
+$("postsList").innerHTML=list.length?list.map(p=>`<div class="item-card"><div class="item-symbol">▤</div><div class="item-info"><strong>${safe(p.name)}</strong><p>${safe(p.text)}</p><span class="status ${p.visible?"":"off"}">${p.visible?"منشور ظاهر":"مخفي"}</span></div><div class="item-actions"><button class="action-btn soft" onclick="togglePost(${p.id})">${p.visible?"إخفاء":"إظهار"}</button><button class="action-btn danger" onclick="deletePost(${p.id})">حذف</button></div></div>`).join(""):'<div class="empty">لا توجد منشورات.</div>';
+}
+window.togglePost=id=>{let p=data.posts.find(x=>x.id===id);if(p){p.visible=!p.visible;save();renderAll();toast("تم تحديث حالة المنشور");}};
+window.deletePost=id=>{if(confirm("هل تريدين حذف هذا المنشور من النموذج التجريبي؟")){data.posts=data.posts.filter(p=>p.id!==id);save();renderAll();toast("تم حذف المنشور التجريبي");}};
+$("postSearch").oninput=renderPosts;$("postFilter").onchange=renderPosts;
+
+function renderReports(){
+$("reportsList").innerHTML=data.reports.length?data.reports.map(r=>`<div class="item-card"><div class="item-symbol">⚑</div><div class="item-info"><strong>${safe(r.reason)}</strong><p>مقدم البلاغ: ${safe(r.from)}<br>${safe(r.details)}</p><span class="status ${r.done?"":"off"}">${r.done?"تمت المراجعة":"معلق"}</span></div><div class="item-actions">${r.done?"":`<button class="action-btn primary" onclick="resolveReport(${r.id})">تمت المراجعة</button>`}<button class="action-btn danger" onclick="deleteReport(${r.id})">حذف</button></div></div>`).join(""):'<div class="empty">لا توجد بلاغات.</div>';
+}
+window.resolveReport=id=>{let r=data.reports.find(x=>x.id===id);if(r){r.done=true;save();renderAll();toast("تم تحديث البلاغ");}};
+window.deleteReport=id=>{data.reports=data.reports.filter(x=>x.id!==id);save();renderAll();toast("تم حذف البلاغ من النموذج");};
+
+function renderGroups(){
+$("groupsList").innerHTML=data.groups.length?data.groups.map(g=>`<div class="item-card"><div class="item-symbol">♧</div><div class="item-info"><strong>${safe(g.name)}</strong><p>${safe(g.field)} • ${g.members} عضو</p></div><div class="item-actions"><button class="action-btn soft" onclick="groupDetails(${g.id})">التفاصيل</button></div></div>`).join(""):'<div class="empty">لا توجد مجموعات.</div>';
+}
+window.groupDetails=id=>{let g=data.groups.find(x=>x.id===id);if(g)openModal("تفاصيل المجموعة",`<p>اسم المجموعة: ${safe(g.name)}<br>المجال: ${safe(g.field)}<br>عدد الأعضاء: ${g.members}</p>`);};
+
+function renderSupport(){
+let tickets=[];try{tickets=JSON.parse(localStorage.getItem("aspireSupportTickets")||"[]");}catch(e){}
+$("supportList").innerHTML=tickets.length?tickets.map((t,i)=>`<div class="item-card"><div class="item-symbol">✉</div><div class="item-info"><strong>${safe(t.subject||t.title||"طلب دعم")}</strong><p>التصنيف: ${safe(t.category||"غير محدد")}<br>التاريخ: ${safe(t.date||t.createdAt||"غير محدد")}</p></div><div class="item-actions"><button class="action-btn soft" onclick="supportDetails(${i})">عرض الطلب</button></div></div>`).join(""):'<div class="empty">لا توجد طلبات دعم محفوظة على هذا الجهاز حاليًا.<br>طلبات الدعم لا تظهر إلا إذا كانت صفحة المساعدة تحفظها بنفس المتصفح والجهاز.</div>';
+}
+window.supportDetails=i=>{let arr=[];try{arr=JSON.parse(localStorage.getItem("aspireSupportTickets")||"[]");}catch(e){}let t=arr[i];if(t)openModal("تفاصيل طلب الدعم",`<p>الاسم: ${safe(t.name||"غير مذكور")}<br>البريد: ${safe(t.email||"غير مذكور")}<br>التصنيف: ${safe(t.category||"غير محدد")}<br>الموضوع: ${safe(t.subject||t.title||"طلب دعم")}<br>الرسالة: ${safe(t.message||t.description||t.details||"لا توجد تفاصيل")}</p>`);};
+
+function renderAll(){renderOverview();renderStudents();renderPosts();renderReports();renderGroups();renderSupport();}
+$("themeBtn").onclick=toggleTheme;$("settingsTheme").onclick=toggleTheme;
+function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("aspireAdminTheme",document.body.classList.contains("dark")?"dark":"light");}
+if(localStorage.getItem("aspireAdminTheme")==="dark")document.body.classList.add("dark");
+$("notifyBtn").onclick=()=>{let n=data.reports.filter(r=>!r.done).length;toast("لديكِ "+n+" بلاغات معلقة في النموذج التجريبي");};
+$("logoutBtn").onclick=()=>{if(confirm("هل تريدين مغادرة لوحة الإدارة؟")){location.href="dashboard.html";}};
+$("resetBtn").onclick=()=>{if(confirm("سيتم إعادة بيانات العرض التجريبية كما كانت. هل توافقين؟")){data=JSON.parse(JSON.stringify(initial));save();renderAll();toast("تمت إعادة البيانات التجريبية");}};
+renderAll();
+const first=location.hash.replace("#","");
+if(titles[first])go(first);
+</script>
+</body>
+</html>
