@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المكتبة التعليمية | ASPIRE NATION</title>
+  <link rel="stylesheet" href="library.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-mark">A</span>
+      <span>ASPIRE <b>NATION</b></span>
+    </a>
+
+    <div class="profile-mini">
+      <div class="avatar">N</div>
+      <div>
+        <strong>مرحباً، نور</strong>
+        <small>طالبة · عضو جديد</small>
+      </div>
+    </div>
+
+    <p class="menu-title">القائمة الرئيسية</p>
+
+    <nav class="side-nav">
+      <a href="dashboard.html" class="nav-link">⌂ <span>الرئيسية</span></a>
+      <a href="community.html" class="nav-link">◈ <span>المجتمع</span></a>
+      <a href="library.html" class="nav-link active">▤ <span>المكتبة</span></a>
+      <a href="groups.html" class="nav-link">♧ <span>مجموعات الدراسة</span></a>
+      <a href="discover.html" class="nav-link">⌕ <span>اكتشف</span></a>
+      <a href="journey.html" class="nav-link">◇ <span>رحلتي</span></a>
+    </nav>
+
+    <p class="menu-title">حسابك</p>
+    <nav class="side-nav">
+      <a href="messages.html" class="nav-link">✉ <span>الرسائل</span></a>
+      <a href="notifications.html" class="nav-link">♧ <span>الإشعارات</span></a>
+      <a href="settings.html" class="nav-link">⚙ <span>الإعدادات</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-box">
+        <span>✦</span>
+        <strong>المعرفة تصنع الفرق</strong>
+        <small>اجمع مصادر تعلمك في مكان واحد.</small>
+      </div>
+      <a href="index.html" class="logout">↪ تسجيل الخروج</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="globalSearch" placeholder="ابحث عن مادة أو ملخص أو ملف...">
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn">♧</button>
+        <button class="icon-btn">✉</button>
+        <div class="top-avatar">N</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <section class="library-hero">
+        <div class="hero-content">
+          <span class="hero-label">ASPIRE KNOWLEDGE LIBRARY</span>
+          <h1>كل ما تحتاجه للتعلم، <span>في مكان واحد.</span></h1>
+          <p>اكتشف مصادر المعرفة، نظم دراستك، واصنع طريقك نحو التفوق.</p>
+
+          <div class="hero-search">
+            <span>⌕</span>
+            <input type="search" id="heroSearch" placeholder="ابحث عن كتاب، مادة، ملخص أو امتحان...">
+            <button id="searchButton">بحث</button>
+          </div>
+        </div>
+
+        <div class="hero-symbol">A</div>
+      </section>
+
+      <section class="library-stats">
+        <div class="stat-card">
+          <div class="stat-icon">▤</div>
+          <div>
+            <small>المواد الدراسية</small>
+            <strong>08</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">▧</div>
+          <div>
+            <small>الملخصات</small>
+            <strong>24</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">▣</div>
+          <div>
+            <small>الكتب والمراجع</small>
+            <strong>12</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✎</div>
+          <div>
+            <small>الامتحانات</small>
+            <strong>16</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <span class="section-kicker">EXPLORE KNOWLEDGE</span>
+          <h2>استكشف المكتبة</h2>
+          <p>اختار نوع المحتوى اللي بتدور عليه.</p>
+        </div>
+      </section>
+
+      <section class="category-grid">
+
+        <button class="category-card selected" data-category="all">
+          <span class="category-icon">▤</span>
+          <strong>كل المحتوى</strong>
+          <small>تصفح جميع المصادر</small>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="lecture">
+          <span class="category-icon">▧</span>
+          <strong>المحاضرات</strong>
+          <small>المواد والمحاضرات</small>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="summary">
+          <span class="category-icon">▥</span>
+          <strong>الملخصات</strong>
+          <small>مراجعات مركزة</small>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="book">
+          <span class="category-icon">▣</span>
+          <strong>الكتب والمراجع</strong>
+          <small>مصادر المعرفة</small>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="exam">
+          <span class="category-icon">✎</span>
+          <strong>الامتحانات</strong>
+          <small>نماذج وأسئلة سابقة</small>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="other">
+          <span class="category-icon">◇</span>
+          <strong>مصادر أخرى</strong>
+          <small>ملفات وأدوات تعليمية</small>
+          <span class="category-arrow">←</span>
+        </button>
+
+      </section>
+
+      <section class="materials-section">
+
+        <div class="materials-heading">
+          <div>
+            <span class="section-kicker">YOUR LEARNING RESOURCES</span>
+            <h2>المصادر التعليمية</h2>
+            <p>تصفح المصادر المتاحة واكتشف ما يناسب دراستك.</p>
+          </div>
+
+          <select id="sortSelect">
+            <option value="default">الترتيب الافتراضي</option>
+            <option value="name">حسب الاسم</option>
+          </select>
+        </div>
+
+        <div class="materials-grid" id="materialsGrid">
+
+          <article class="material-card" data-category="lecture" data-name="مبادئ التسويق">
+            <div class="material-top">
+              <div class="file-icon lecture-icon">▤</div>
+              <span class="file-label">محاضرة</span>
+            </div>
+            <h3>مبادئ التسويق</h3>
+            <p>مقدمة في المفاهيم الأساسية للتسويق واستراتيجياته.</p>
+            <div class="material-info">
+              <span>PDF · 2.4 MB</span>
+              <span>قسم الإدارة</span>
+            </div>
+            <button class="view-material" data-title="مبادئ التسويق">عرض التفاصيل ←</button>
+          </article>
+
+          <article class="material-card" data-category="summary" data-name="أساسيات المحاسبة">
+            <div class="material-top">
+              <div class="file-icon summary-icon">▥</div>
+              <span class="file-label summary-label">ملخص</span>
+            </div>
+            <h3>أساسيات المحاسبة</h3>
+            <p>ملخص لأهم المبادئ والمصطلحات المحاسبية.</p>
+            <div class="material-info">
+              <span>PDF · 1.8 MB</span>
+              <span>قسم المحاسبة</span>
+            </div>
+            <button class="view-material" data-title="أساسيات المحاسبة">عرض التفاصيل ←</button>
+          </article>
+
+          <article class="material-card" data-category="book" data-name="مدخل إلى إدارة الأعمال">
+            <div class="material-top">
+              <div class="file-icon book-icon">▣</div>
+              <span class="file-label book-label">كتاب</span>
+            </div>
+            <h3>مدخل إلى إدارة الأعمال</h3>
+            <p>مرجع تعليمي للتعرف على مبادئ الإدارة والأعمال.</p>
+            <div class="material-info">
+              <span>PDF · 5.2 MB</span>
+              <span>إدارة الأعمال</span>
+            </div>
+            <button class="view-material" data-title="مدخل إلى إدارة الأعمال">عرض التفاصيل ←</button>
+          </article>
+
+          <article class="material-card" data-category="exam" data-name="امتحان تطبيقات الإنترنت">
+            <div class="material-top">
+              <div class="file-icon exam-icon">✎</div>
+              <span class="file-label exam-label">امتحان</span>
+            </div>
+            <h3>امتحان تطبيقات الإنترنت</h3>
+            <p>نموذج تدريبي للمراجعة والتدرب على الأسئلة.</p>
+            <div class="material-info">
+              <span>PDF · 900 KB</span>
+              <span>تطبيقات الإنترنت</span>
+            </div>
+            <button class="view-material" data-title="امتحان تطبيقات الإنترنت">عرض التفاصيل ←</button>
+          </article>
+
+          <article class="material-card" data-category="lecture" data-name="مقدمة في البرمجة">
+            <div class="material-top">
+              <div class="file-icon lecture-icon">▤</div>
+              <span class="file-label">محاضرة</span>
+            </div>
+            <h3>مقدمة في البرمجة</h3>
+            <p>المفاهيم الأولية والخطوات الأساسية لبناء البرامج.</p>
+            <div class="material-info">
+              <span>PDF · 3.1 MB</span>
+              <span>قسم نظم المعلومات</span>
+            </div>
+            <button class="view-material" data-title="مقدمة في البرمجة">عرض التفاصيل ←</button>
+          </article>
+
+          <article class="material-card" data-category="other" data-name="دليل مهارات التعلم">
+            <div class="material-top">
+              <div class="file-icon other-icon">◇</div>
+              <span class="file-label other-label">مصدر</span>
+            </div>
+            <h3>دليل مهارات التعلم</h3>
+            <p>أفكار وأدوات تساعدك على تحسين طريقة مذاكرتك.</p>
+            <div class="material-info">
+              <span>PDF · 1.2 MB</span>
+              <span>مهارات شخصية</span>
+            </div>
+            <button class="view-material" data-title="دليل مهارات التعلم">عرض التفاصيل ←</button>
+          </article>
+
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <span>⌕</span>
+          <h3>لا توجد نتائج مطابقة</h3>
+          <p>جربي البحث بكلمة أخرى أو اختاري تصنيفاً مختلفاً.</p>
+        </div>
+
+      </section>
+
+      <section class="upload-banner">
+        <div>
+          <span>✦</span>
+          <h2>هل لديك مصدر تعليمي مفيد؟</h2>
+          <p>شارك المعرفة مع مجتمع الطلاب وساعد غيرك على التعلم.</p>
+        </div>
+        <button id="uploadButton">＋ إضافة مصدر تعليمي</button>
+      </section>
+
+      <footer class="page-footer">
+        ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE.
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="materialModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeModal">×</button>
+    <span class="modal-icon">▤</span>
+    <h2 id="modalTitle">تفاصيل المصدر</h2>
+    <p>هذا نموذج تجريبي لصفحة تفاصيل المصدر التعليمي.</p>
+    <p class="modal-note">سيتم ربط ملفات PDF والتحميل والمعاينة عند إضافة الملفات الفعلية.</p>
+    <button class="modal-action" id="modalOk">حسناً</button>
+  </div>
+</div>
+
+<script src="library.js"></script>
+  <script src="https://jsdelivr.net"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
