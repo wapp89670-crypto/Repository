@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حسابي | ASPIRE NATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">A</span>
+      <span>ASPIRE <b>NATION</b></span>
+    </a>
+
+    <div class="side-user">
+      <div class="avatar gold">N</div>
+      <div>
+        <strong id="sideName">مرحبًا، نور</strong>
+        <small>طالبة · عضو جديد</small>
+      </div>
+    </div>
+
+    <p class="side-title">القائمة الرئيسية</p>
+
+    <nav class="side-nav">
+      <a href="dashboard.html">⌂ <span>الرئيسية</span></a>
+      <a href="community.html">◇ <span>المجتمع</span></a>
+      <a href="library.html">▤ <span>المكتبة</span></a>
+      <a href="groups.html">♧ <span>مجموعات الدراسة</span></a>
+      <a href="discover.html">⌕ <span>اكتشف</span></a>
+      <a href="journey.html">◇ <span>رحلتي</span></a>
+      <a href="profile.html" class="active">◎ <span>حسابي</span></a>
+      <a href="messages.html">✉ <span>الرسائل</span></a>
+      <a href="notifications.html">♧ <span>الإشعارات</span></a>
+      <a href="settings.html">⚙ <span>الإعدادات</span></a>
+    </nav>
+
+    <div class="side-promo">
+      <span>✦</span>
+      <h3>شخصيتك تصنع مستقبلك</h3>
+      <p>اعرض مهاراتك وشارك إنجازاتك مع مجتمعك.</p>
+    </div>
+
+    <a href="index.html" class="logout">↪ تسجيل الخروج</a>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="top-search">
+        <span>⌕</span>
+        <input type="search" placeholder="ابحث عن أشخاص أو مهارات أو منشورات...">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" title="الإشعارات">♧</button>
+        <button class="icon-btn" title="الرسائل">✉</button>
+        <div class="avatar gold small">N</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- غلاف الملف الشخصي -->
+      <section class="profile-cover">
+        <div class="cover-pattern"></div>
+        <div class="cover-brand">ASPIRE NATION · MY PROFILE</div>
+        <div class="cover-bottom">
+          <span>✦</span>
+          <p>كل إنجاز يبدأ بشخص يؤمن بقدراته.</p>
+        </div>
+      </section>
+
+      <!-- بطاقة المعلومات الشخصية -->
+      <section class="profile-card">
+        <div class="profile-main">
+          <div class="profile-avatar" id="profileAvatar">N</div>
+
+          <div class="profile-info">
+            <div class="name-line">
+              <h1 id="profileName">نور</h1>
+              <span class="member-badge">عضو</span>
+            </div>
+            <p id="profileBio">طالبة طموحة · أسعى للتعلم وصناعة مستقبلي.</p>
+            <div class="profile-meta">
+              <span>🎓 <b id="profileCollege">نظم معلومات إدارية</b></span>
+              <span>📍 <b id="profileUniversity">الجامعة / المعهد</b></span>
+              <span>✦ عضو في ASPIRE NATION</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="editBtn">✎ تعديل الملف الشخصي</button>
+      </section>
+
+      <!-- إحصائيات الحساب -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">▤</span>
+          <small>المنشورات</small>
+          <strong>12</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">♧</span>
+          <small>المجموعات</small>
+          <strong>04</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">♡</span>
+          <small>المتابعون</small>
+          <strong>128</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✦</span>
+          <small>الإنجازات</small>
+          <strong>16</strong>
+        </div>
+      </section>
+
+      <!-- تفاصيل الملف -->
+      <div class="profile-layout">
+
+        <div class="main-column">
+
+          <section class="section-card about-card">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">GET TO KNOW ME</span>
+                <h2>نبذة عني</h2>
+              </div>
+              <span class="heading-icon">◇</span>
+            </div>
+            <p id="aboutText">
+              أؤمن أن التعلم المستمر هو الطريق لبناء مستقبل أفضل.
+              أحب اكتساب المهارات الجديدة، وتبادل المعرفة، والعمل على تطوير نفسي.
+            </p>
+          </section>
+
+          <section class="section-card">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">MY EDUCATION</span>
+                <h2>المعلومات الدراسية</h2>
+              </div>
+              <span class="heading-icon">🎓</span>
+            </div>
+
+            <div class="education-item">
+              <div class="education-icon">▤</div>
+              <div>
+                <strong id="educationUniversity">اسم الجامعة أو المعهد</strong>
+                <p id="educationCollege">الكلية · التخصص الدراسي</p>
+                <small id="educationYear">الفرقة الدراسية</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">SKILLS & INTERESTS</span>
+                <h2>مهاراتي واهتماماتي</h2>
+              </div>
+              <span class="heading-icon">✧</span>
+            </div>
+
+            <div class="tag-list" id="skillsList">
+              <span>HTML</span>
+              <span>Python</span>
+              <span>Excel</span>
+              <span>إدارة الأعمال</span>
+              <span>التعلم المستمر</span>
+            </div>
+          </section>
+
+          <!-- تبويبات الملف -->
+          <section class="section-card activity-card">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">MY ACTIVITY</span>
+                <h2>نشاطي على المنصة</h2>
+              </div>
+            </div>
+
+            <div class="tabs">
+              <button class="tab active" data-tab="posts">منشوراتي</button>
+              <button class="tab" data-tab="groups">مجموعاتي</button>
+              <button class="tab" data-tab="awards">إنجازاتي</button>
+            </div>
+
+            <div class="tab-content active" id="posts">
+              <article class="activity-item">
+                <div class="activity-avatar">N</div>
+                <div>
+                  <strong>خطوة جديدة في رحلة التعلم ✨</strong>
+                  <p>أعمل على تطوير مهاراتي في البرمجة وأسعى لتحقيق أهداف جديدة.</p>
+                  <small>منشور تجريبي · منذ يومين</small>
+                </div>
+              </article>
+
+              <article class="activity-item">
+                <div class="activity-avatar teal">N</div>
+                <div>
+                  <strong>التعلم يحتاج إلى استمرارية</strong>
+                  <p>كل يوم فرصة جديدة للتقدم ولو بخطوة صغيرة.</p>
+                  <small>منشور تجريبي · منذ أسبوع</small>
+                </div>
+              </article>
+            </div>
+
+            <div class="tab-content" id="groups">
+              <div class="empty-content">
+                <span>♧</span>
+                <strong>مجموعاتي الدراسية</strong>
+                <p>ستظهر هنا المجموعات التي تنضم إليها.</p>
+                <a href="groups.html">اكتشف المجموعات ←</a>
+              </div>
+            </div>
+
+            <div class="tab-content" id="awards">
+              <div class="achievement-list">
+                <div>🏆 <strong>بداية قوية</strong><small>أول إنجاز في رحلتك</small></div>
+                <div>🔥 <strong>روح الاستمرار</strong><small>المثابرة على التعلم</small></div>
+                <div>📚 <strong>محب المعرفة</strong><small>استكشاف مصادر تعليمية</small></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- العمود الجانبي -->
+        <aside class="profile-side">
+
+          <section class="section-card">
+            <div class="section-heading">
+              <h3>حسابي</h3>
+              <span class="heading-icon">◎</span>
+            </div>
+            <div class="account-menu">
+              <a href="#about">◈ <span>المعلومات الشخصية</span></a>
+              <a href="#education">🎓 <span>المعلومات الدراسية</span></a>
+              <a href="#skills">✧ <span>المهارات والاهتمامات</span></a>
+              <a href="settings.html">⚙ <span>إعدادات الخصوصية</span></a>
+            </div>
+          </section>
+
+          <section class="section-card profile-completion">
+            <div class="section-heading">
+              <h3>اكتمال ملفك الشخصي</h3>
+            </div>
+            <div class="completion-number">75%</div>
+            <div class="progress-track"><span></span></div>
+            <p>أضف المزيد من المعلومات لتتعرف على زملاء يشاركونك اهتماماتك.</p>
+          </section>
+
+          <section class="section-card">
+            <div class="section-heading">
+              <h3>اهتمامات مقترحة</h3>
+            </div>
+            <div class="suggested-tags">
+              <span>البرمجة</span>
+              <span>التكنولوجيا</span>
+              <span>ريادة الأعمال</span>
+              <span>القيادة</span>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+
+      <footer class="footer">
+        ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- نافذة تعديل الحساب -->
+<div class="modal" id="editModal">
+  <div class="modal-box">
+    <div class="modal-heading">
+      <div>
+        <span class="eyebrow">EDIT YOUR PROFILE</span>
+        <h2>تعديل الملف الشخصي</h2>
+      </div>
+      <button class="close-btn" id="closeModal">×</button>
+    </div>
+
+    <form id="profileForm">
+      <label>الاسم</label>
+      <input id="inputName" type="text" required>
+
+      <label>نبذة قصيرة</label>
+      <textarea id="inputBio" rows="3"></textarea>
+
+      <label>الجامعة أو المعهد</label>
+      <input id="inputUniversity" type="text">
+
+      <label>الكلية والتخصص</label>
+      <input id="inputCollege" type="text">
+
+      <label>الفرقة الدراسية</label>
+      <input id="inputYear" type="text">
+
+      <label>نبذة عني</label>
+      <textarea id="inputAbout" rows="4"></textarea>
+
+      <label>المهارات والاهتمامات (افصلي بينها بفاصلة)</label>
+      <input id="inputSkills" type="text">
+
+      <button class="primary-btn save-btn" type="submit">حفظ التعديلات</button>
+    </form>
+  </div>
+</div>
+
+<script src="profile.js"></script>
+</body>
+</html>
