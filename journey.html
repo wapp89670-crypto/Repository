@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلتي | ASPIRE NATION</title>
+  <link rel="stylesheet" href="journey.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <h2>ASPIRE <span>NATION</span></h2>
+    </div>
+
+    <div class="user-box">
+      <div class="avatar">N</div>
+      <div>
+        <strong>مرحبًا، نور</strong>
+        <small>طالبة · عضو جديد</small>
+      </div>
+    </div>
+
+    <p class="menu-title">القائمة الرئيسية</p>
+
+    <nav class="side-nav">
+      <a href="dashboard.html">⌂ <span>الرئيسية</span></a>
+      <a href="community.html">◇ <span>المجتمع</span></a>
+      <a href="library.html">▤ <span>المكتبة</span></a>
+      <a href="groups.html">♧ <span>مجموعات الدراسة</span></a>
+      <a href="discover.html">⌕ <span>اكتشف</span></a>
+      <a class="active" href="journey.html">♢ <span>رحلتي</span></a>
+      <a href="profile.html">◎ <span>حسابي</span></a>
+      <a href="messages.html">✉ <span>الرسائل</span></a>
+      <a href="notifications.html">♧ <span>الإشعارات</span></a>
+      <a href="settings.html">⚙ <span>الإعدادات</span></a>
+    </nav>
+
+    <div class="sidebar-promo">
+      <span>✦</span>
+      <h3>طموحك يستحق المزيد</h3>
+      <p>كل خطوة صغيرة تقربك من مستقبلك.</p>
+    </div>
+
+    <a href="index.html" class="logout">↩ تسجيل الخروج</a>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="top-actions">
+        <div class="top-avatar">N</div>
+        <button title="الرسائل">✉</button>
+        <button title="الإشعارات">♧</button>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" placeholder="ابحث عن أهدافك وإنجازاتك...">
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- مقدمة الصفحة -->
+      <section class="journey-hero">
+        <div class="hero-content">
+          <span class="eyebrow">YOUR PERSONAL JOURNEY</span>
+          <h1>رحلتك نحو <span>نسختك الأفضل</span></h1>
+          <p>
+            كل إنجاز عظيم يبدأ بخطوة صغيرة.
+            خطط لأهدافك، طوّر مهاراتك، واصنع مستقبلك بطريقتك.
+          </p>
+          <button class="gold-btn" id="addGoalTop">＋ أضف هدفًا جديدًا</button>
+        </div>
+
+        <div class="hero-emblem">
+          <div class="emblem-circle">A</div>
+          <span>ASPIRE</span>
+        </div>
+      </section>
+
+      <!-- الإحصائيات -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">♢</div>
+          <p>الأهداف النشطة</p>
+          <strong id="activeGoals">06</strong>
+          <small>أهداف تعمل على تحقيقها</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✦</div>
+          <p>الإنجازات المكتملة</p>
+          <strong id="completedGoals">12</strong>
+          <small>خطوات نجحت في تحقيقها</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">◷</div>
+          <p>أيام الاستمرار</p>
+          <strong>08</strong>
+          <small>حافظ على تقدمك</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⌑</div>
+          <p>مستوى التقدم</p>
+          <strong id="overallProgress">65%</strong>
+          <small>أنت تقترب من أهدافك</small>
+        </div>
+      </section>
+
+      <!-- التقدم العام -->
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR PROGRESS</span>
+            <h2>نظرة على تقدمك</h2>
+          </div>
+          <span class="muted">رحلتك تستحق المتابعة</span>
+        </div>
+
+        <div class="progress-panel">
+          <div class="progress-info">
+            <div>
+              <strong>تقدمك الإجمالي</strong>
+              <p>استمر في العمل على أهدافك اليومية</p>
+            </div>
+            <strong class="progress-number" id="progressNumber">65%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallBar" style="width:65%"></div>
+          </div>
+
+          <div class="progress-details">
+            <span>بداية الرحلة</span>
+            <span>واصل التقدم، أنت تستطيع ✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأهداف -->
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR GOALS</span>
+            <h2>أهدافي الحالية</h2>
+            <p>حوّل طموحاتك إلى خطوات قابلة للتحقيق.</p>
+          </div>
+          <button class="outline-btn" id="addGoalButton">＋ إضافة هدف</button>
+        </div>
+
+        <div class="goals-grid" id="goalsContainer">
+
+          <article class="goal-card">
+            <div class="goal-top">
+              <span class="goal-category">البرمجة</span>
+              <span class="goal-symbol">⌘</span>
+            </div>
+            <h3>إتقان أساسيات HTML وCSS</h3>
+            <p>تعلم بناء صفحات ويب وتصميم واجهات احترافية.</p>
+            <div class="goal-progress-label">
+              <span>التقدم</span><strong>70%</strong>
+            </div>
+            <div class="mini-track"><div style="width:70%"></div></div>
+            <div class="goal-footer">
+              <span>هدف قيد التنفيذ</span>
+              <button class="complete-goal">تم الإنجاز ✓</button>
+            </div>
+          </article>
+
+          <article class="goal-card">
+            <div class="goal-top">
+              <span class="goal-category">اللغات</span>
+              <span class="goal-symbol">文</span>
+            </div>
+            <h3>تطوير اللغة الإنجليزية</h3>
+            <p>تحسين القراءة والمفردات وممارسة المحادثة.</p>
+            <div class="goal-progress-label">
+              <span>التقدم</span><strong>45%</strong>
+            </div>
+            <div class="mini-track"><div style="width:45%"></div></div>
+            <div class="goal-footer">
+              <span>هدف قيد التنفيذ</span>
+              <button class="complete-goal">تم الإنجاز ✓</button>
+            </div>
+          </article>
+
+          <article class="goal-card">
+            <div class="goal-top">
+              <span class="goal-category">التطوير الشخصي</span>
+              <span class="goal-symbol">✦</span>
+            </div>
+            <h3>تحسين إدارة الوقت</h3>
+            <p>تنظيم اليوم والالتزام بخطة واضحة.</p>
+            <div class="goal-progress-label">
+              <span>التقدم</span><strong>80%</strong>
+            </div>
+            <div class="mini-track"><div style="width:80%"></div></div>
+            <div class="goal-footer">
+              <span>هدف قيد التنفيذ</span>
+              <button class="complete-goal">تم الإنجاز ✓</button>
+            </div>
+          </article>
+
+          <article class="goal-card">
+            <div class="goal-top">
+              <span class="goal-category">المهارات</span>
+              <span class="goal-symbol">◇</span>
+            </div>
+            <h3>تعلم Excel وPower BI</h3>
+            <p>اكتساب مهارات تحليل البيانات وعرضها.</p>
+            <div class="goal-progress-label">
+              <span>التقدم</span><strong>35%</strong>
+            </div>
+            <div class="mini-track"><div style="width:35%"></div></div>
+            <div class="goal-footer">
+              <span>هدف قيد التنفيذ</span>
+              <button class="complete-goal">تم الإنجاز ✓</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- المهارات -->
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">SKILLS DEVELOPMENT</span>
+            <h2>مهارات أعمل على تطويرها</h2>
+            <p>استثمر في مهاراتك، فهي جزء من مستقبلك.</p>
+          </div>
+        </div>
+
+        <div class="skills-panel">
+          <div class="skill-row">
+            <div class="skill-icon">⌘</div>
+            <div class="skill-details">
+              <strong>Programming</strong>
+              <small>البرمجة وتطوير المواقع</small>
+            </div>
+            <div class="skill-meter">
+              <div class="mini-track"><div style="width:60%"></div></div>
+              <strong>60%</strong>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-icon">文</div>
+            <div class="skill-details">
+              <strong>English Language</strong>
+              <small>اللغة الإنجليزية</small>
+            </div>
+            <div class="skill-meter">
+              <div class="mini-track"><div style="width:35%"></div></div>
+              <strong>35%</strong>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-icon">♢</div>
+            <div class="skill-details">
+              <strong>Leadership</strong>
+              <small>القيادة والتواصل</small>
+            </div>
+            <div class="skill-meter">
+              <div class="mini-track"><div style="width:50%"></div></div>
+              <strong>50%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الإنجازات -->
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+            <h2>إنجازاتي</h2>
+            <p>احتفل بكل خطوة قطعتها في رحلتك.</p>
+          </div>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card">
+            <div>🏆</div>
+            <strong>بداية قوية</strong>
+            <small>أكملت أول أهدافك</small>
+          </div>
+          <div class="achievement-card">
+            <div>🔥</div>
+            <strong>روح الاستمرار</strong>
+            <small>واصلت التعلم عدة أيام</small>
+          </div>
+          <div class="achievement-card">
+            <div>📚</div>
+            <strong>محب المعرفة</strong>
+            <small>استكشفت مصادر تعليمية</small>
+          </div>
+          <div class="achievement-card locked">
+            <div>♛</div>
+            <strong>صانع المستقبل</strong>
+            <small>إنجاز ينتظرك</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- دعوة للعمل -->
+      <section class="closing-banner">
+        <div>
+          <span class="eyebrow">KEEP MOVING FORWARD</span>
+          <h2>مستقبلك لا يُنتظر، بل تصنعه.</h2>
+          <p>خطوة واحدة اليوم قد تصنع فرقًا كبيرًا غدًا.</p>
+        </div>
+        <button class="gold-btn" id="addGoalBottom">ابدأ خطوة جديدة ←</button>
+      </section>
+
+      <footer>
+        ASPIRE NATION · WHERE AMBITION MEETS KNOWLEDGE
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- نافذة إضافة هدف -->
+<div class="modal" id="goalModal">
+  <div class="modal-box">
+    <button class="close-modal" id="closeModal">×</button>
+    <span class="eyebrow">NEW PERSONAL GOAL</span>
+    <h2>أضف هدفًا جديدًا</h2>
+    <p>اكتب هدفًا تريد العمل على تحقيقه.</p>
+
+    <label for="goalName">اسم الهدف</label>
+    <input id="goalName" type="text" placeholder="مثال: تعلم JavaScript">
+
+    <label for="goalCategory">مجال الهدف</label>
+    <select id="goalCategory">
+      <option>البرمجة</option>
+      <option>اللغات</option>
+      <option>الدراسة</option>
+      <option>التطوير الشخصي</option>
+      <option>المهارات</option>
+      <option>أخرى</option>
+    </select>
+
+    <button class="gold-btn full-btn" id="saveGoal">حفظ الهدف</button>
+  </div>
+</div>
+
+<script src="journey.js"></script>
+</body>
+</html>
