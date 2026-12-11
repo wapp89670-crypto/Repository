@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المساعدة والدعم | ASPIRE NATION</title>
+  <link rel="stylesheet" href="help.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <h2>ASPIRE <span>NATION</span></h2>
+        <small>Where Ambition Meets Knowledge</small>
+      </div>
+      <button class="close-sidebar" id="closeSidebar">×</button>
+    </div>
+
+    <div class="user-mini">
+      <div class="user-avatar">N</div>
+      <div class="user-info">
+        <strong>نورهان نادر</strong>
+        <span></span>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <nav class="navigation">
+      <p class="nav-title">القائمة الرئيسية</p>
+      <a href="dashboard.html"><span class="nav-icon">⌂</span> الرئيسية</a>
+      <a href="community.html"><span class="nav-icon">◉</span> المجتمع</a>
+      <a href="library.html"><span class="nav-icon">▤</span> المكتبة</a>
+      <a href="groups.html"><span class="nav-icon">♧</span> مجموعات الدراسة</a>
+      <a href="discover.html"><span class="nav-icon">⌕</span> اكتشف الطلاب</a>
+
+      <p class="nav-title">مساحتي الشخصية</p>
+      <a href="journey.html"><span class="nav-icon">◇</span> رحلتي</a>
+      <a href="profile.html"><span class="nav-icon">♙</span> الملف الشخصي</a>
+      <a href="messages.html"><span class="nav-icon">✉</span> الرسائل</a>
+      <a href="notifications.html"><span class="nav-icon">♢</span> الإشعارات</a>
+
+      <p class="nav-title">الحساب</p>
+      <a href="settings.html"><span class="nav-icon">⚙</span> الإعدادات</a>
+      <a class="active" href="help.html"><span class="nav-icon">؟</span> المساعدة والدعم</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-card">
+        <div class="upgrade-icon">✦</div>
+        <strong>نحن هنا لمساعدتك</strong>
+        <p>كل سؤال هو بداية لفهم أفضل وتجربة أقوى.</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="menu-button" id="menuButton">☰</button>
+        <div>
+          <span class="breadcrumb">الحساب /</span>
+          <strong>المساعدة والدعم</strong>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <div class="top-user">
+          <div class="top-avatar">N</div>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-content">
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-label">ASPIRE SUPPORT CENTER</span>
+          <h1>كيف يمكننا مساعدتك؟</h1>
+          <p>نحن هنا لمساعدتك في كل خطوة داخل ASPIRE NATION.</p>
+
+          <div class="hero-search">
+            <span>⌕</span>
+            <input type="search" id="helpSearch" placeholder="ابحثي عن سؤالك أو مشكلتك...">
+            <button id="searchBtn">بحث</button>
+          </div>
+          <div class="search-hint">مثال: كيف أغير بيانات حسابي؟ أو كيف أنضم لمجموعة؟</div>
+        </div>
+        <div class="hero-decoration">
+          <div class="help-circle">?</div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✧</span>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <div>
+          <span class="eyebrow">مركز المعرفة</span>
+          <h2>تصفحي المساعدة حسب الموضوع</h2>
+        </div>
+      </div>
+
+      <section class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="account">
+          <span class="category-icon icon-gold">♙</span>
+          <strong>الحساب والملف الشخصي</strong>
+          <p>تسجيل الدخول والبيانات الشخصية.</p>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="study">
+          <span class="category-icon icon-blue">▤</span>
+          <strong>المكتبة والدراسة</strong>
+          <p>المواد والملفات والاختبارات.</p>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="groups">
+          <span class="category-icon icon-teal">♧</span>
+          <strong>مجموعات الدراسة</strong>
+          <p>الانضمام والتعاون مع الطلاب.</p>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="community">
+          <span class="category-icon icon-purple">◉</span>
+          <strong>المجتمع والتفاعل</strong>
+          <p>المنشورات والتعليقات والمتابعة.</p>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="messages">
+          <span class="category-icon icon-pink">✉</span>
+          <strong>الرسائل والإشعارات</strong>
+          <p>التواصل والتنبيهات الجديدة.</p>
+          <span class="category-arrow">←</span>
+        </button>
+
+        <button class="category-card" data-category="privacy">
+          <span class="category-icon icon-gray">◈</span>
+          <strong>الأمان والخصوصية</strong>
+          <p>حماية الحساب والتحكم في الظهور.</p>
+          <span class="category-arrow">←</span>
+        </button>
+      </section>
+
+      <section class="faq-section">
+        <div class="faq-heading">
+          <div>
+            <span class="eyebrow">إجابات سريعة</span>
+            <h2>الأسئلة الشائعة</h2>
+            <p>إجابات عن أكثر الأسئلة التي قد تحتاجين إليها.</p>
+          </div>
+          <span class="faq-symbol">✧</span>
+        </div>
+
+        <div class="faq-tools">
+          <div class="faq-tabs" id="faqTabs">
+            <button class="faq-tab active" data-filter="all">الكل</button>
+            <button class="faq-tab" data-filter="account">الحساب</button>
+            <button class="faq-tab" data-filter="study">الدراسة</button>
+            <button class="faq-tab" data-filter="groups">المجموعات</button>
+            <button class="faq-tab" data-filter="privacy">الخصوصية</button>
+          </div>
+          <span id="faqCount">8 أسئلة</span>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+
+        <div class="no-results" id="noResults" hidden>
+          <span>⌕</span>
+          <strong>لم نعثر على نتائج</strong>
+          <p>جربي كلمات بحث أخرى أو اختاري تصنيفًا مختلفًا.</p>
+        </div>
+      </section>
+
+      <section class="support-area">
+
+        <div class="support-intro">
+          <span class="eyebrow">هل تحتاجين مساعدة إضافية؟</span>
+          <h2>تواصلي مع فريق الدعم</h2>
+          <p>إذا لم تجدي الإجابة المناسبة، أرسلي لنا تفاصيل المشكلة.</p>
+
+          <div class="support-feature">
+            <span>✓</span>
+            <div>
+              <strong>استقبال طلبات المساعدة</strong>
+              <p>سجلي المشكلة حتى يسهل تتبعها.</p>
+            </div>
+          </div>
+
+          <div class="support-feature">
+            <span>✓</span>
+            <div>
+              <strong>متابعة حالة الطلب</strong>
+              <p>يمكنك رؤية الطلبات التي سجلتيها في هذه النسخة.</p>
+            </div>
+          </div>
+
+          <div class="support-note">
+            <span>✦</span>
+            <p>رأيك واقتراحاتك يساعداننا على تطوير تجربة أفضل لكل الطلاب.</p>
+          </div>
+        </div>
+
+        <form class="support-form" id="supportForm">
+          <div class="form-heading">
+            <h3>إرسال طلب دعم</h3>
+            <span>SUPPORT REQUEST</span>
+          </div>
+
+          <div class="field">
+            <label for="supportName">الاسم</label>
+            <input type="text" id="supportName" value="نورهان نادر" required>
+          </div>
+
+          <div class="field">
+            <label for="supportEmail">البريد الإلكتروني</label>
+            <input type="email" id="supportEmail" placeholder="example@email.com" required>
+          </div>
+
+          <div class="field">
+            <label for="supportCategory">نوع المشكلة</label>
+            <select id="supportCategory" required>
+              <option value="">اختاري نوع المشكلة</option>
+              <option>مشكلة في الحساب</option>
+              <option>مشكلة في الدراسة والمكتبة</option>
+              <option>مشكلة في مجموعات الدراسة</option>
+              <option>مشكلة في المجتمع والتفاعل</option>
+              <option>مشكلة في الرسائل والإشعارات</option>
+              <option>مشكلة في الأمان والخصوصية</option>
+              <option>اقتراح أو فكرة جديدة</option>
+              <option>مشكلة أخرى</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="supportSubject">عنوان الطلب</label>
+            <input type="text" id="supportSubject" placeholder="اكتبي عنوانًا مختصرًا للمشكلة" required>
+          </div>
+
+          <div class="field">
+            <label for="supportMessage">تفاصيل الطلب</label>
+            <textarea id="supportMessage" rows="5" placeholder="اشرحي المشكلة أو الاقتراح بالتفصيل..." required></textarea>
+          </div>
+
+          <button type="submit" class="send-request">
+            إرسال طلب الدعم <span>←</span>
+          </button>
+          <p class="form-disclaimer">هذه نسخة تجريبية؛ سيتم حفظ الطلب محليًا على هذا الجهاز فقط.</p>
+        </form>
+      </section>
+
+      <section class="tickets-section">
+        <div class="tickets-heading">
+          <div>
+            <span class="eyebrow">متابعة الطلبات</span>
+            <h2>طلبات الدعم الخاصة بي</h2>
+          </div>
+          <span class="ticket-total" id="ticketTotal">0 طلب</span>
+        </div>
+        <div id="ticketList" class="ticket-list"></div>
+        <div class="tickets-empty" id="ticketsEmpty">
+          <span>▤</span>
+          <strong>لا توجد طلبات دعم حتى الآن</strong>
+          <p>عندما ترسلين طلبًا، سيظهر هنا لتتمكني من متابعته.</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <strong>ASPIRE NATION</strong>
+        <span>Where Ambition Meets Knowledge.</span>
+      </footer>
+
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script src="help.js"></script>
+</body>
+</html>
