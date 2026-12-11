@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب | ASPIRE NATION</title>
+
+  <link rel="stylesheet" href="register.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">A</span>
+      <span>ASPIRE <b>NATION</b></span>
+    </a>
+
+    <a href="index.html" class="back-link">العودة للرئيسية ←</a>
+  </header>
+
+  <main class="page">
+
+    <section class="intro">
+      <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+      <h1>اصنع <span>مساحتك</span> الخاصة</h1>
+      <p>
+        انضم إلى مجتمع يجمع الطموح بالمعرفة،
+        وابدأ رحلتك نحو مستقبل تستحقه.
+      </p>
+
+      <div class="benefits">
+        <div><span>✦</span> تواصل مع طلاب يشبهون طموحك</div>
+        <div><span>✦</span> اكتشف المعرفة والفرص الجديدة</div>
+        <div><span>✦</span> تابع أهدافك وتطورك</div>
+      </div>
+
+      <div class="brand-symbol">
+        <span>A</span>
+        <small>ASPIRE</small>
+      </div>
+    </section>
+
+    <section class="form-side">
+      <div class="form-card">
+
+        <div class="form-heading">
+          <span class="mini-label">CREATE YOUR ACCOUNT</span>
+          <h2>إنشاء حساب جديد</h2>
+          <p>ابدأ رحلتك معنا، خطوة واحدة تفصلك عن مجتمعك الجديد.</p>
+        </div>
+
+        <form id="registerForm">
+
+          <div class="field">
+            <label for="fullName">الاسم بالكامل</label>
+            <input id="fullName" type="text"
+              placeholder="اكتب اسمك بالكامل" required>
+          </div>
+
+          <div class="field">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email"
+              placeholder="example@email.com" required>
+          </div>
+
+          <div class="field">
+            <label for="university">الجامعة أو المعهد</label>
+            <input id="university" type="text"
+              placeholder="اكتب اسم الجامعة أو المعهد" required>
+          </div>
+
+          <div class="two-fields">
+            <div class="field">
+              <label for="faculty">الكلية / التخصص</label>
+              <input id="faculty" type="text"
+                placeholder="التخصص" required>
+            </div>
+
+            <div class="field">
+              <label for="year">الفرقة الدراسية</label>
+              <select id="year" required>
+                <option value="">اختار الفرقة</option>
+                <option value="الأولى">الأولى</option>
+                <option value="الثانية">الثانية</option>
+                <option value="الثالثة">الثالثة</option>
+                <option value="الرابعة">الرابعة</option>
+                <option value="خريج">خريج</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <div class="password-wrap">
+              <input id="password" type="password"
+                placeholder="أنشئ كلمة مرور قوية" required minlength="8">
+              <button type="button" class="show-password"
+                data-target="password">إظهار</button>
+            </div>
+            <small class="hint">يجب ألا تقل كلمة المرور عن 8 أحرف أو أرقام.</small>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+            <div class="password-wrap">
+              <input id="confirmPassword" type="password"
+                placeholder="أعد كتابة كلمة المرور" required>
+              <button type="button" class="show-password"
+                data-target="confirmPassword">إظهار</button>
+            </div>
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" id="agree" required>
+            <span>أوافق على الشروط وسياسة الخصوصية.</span>
+          </label>
+
+          <p id="message" class="message" aria-live="polite"></p>
+
+          <button type="submit" class="submit-btn">
+            إنشاء حسابي الآن <span>←</span>
+          </button>
+
+        </form>
+
+        <div class="login-note">
+          لديك حساب بالفعل؟
+          <a href="login.html">تسجيل الدخول</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>ASPIRE NATION</span>
+    <p>Where Ambition Meets Knowledge.</p>
+  </footer>
+ <script src="https://jsdelivr.net"></script>
+<script src="app.js"></script>
+
+
+</body>
+</html>
