@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات والخصوصية | ASPIRE NATION</title>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div class="brand-text">
+        <h2>ASPIRE <span>NATION</span></h2>
+        <small>Where Ambition Meets Knowledge</small>
+      </div>
+      <button class="close-sidebar" id="closeSidebar">×</button>
+    </div>
+
+    <div class="user-mini">
+      <div class="user-avatar">N</div>
+      <div class="user-info">
+        <strong>نورهان نادر</strong>
+        <span></span>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <nav class="navigation">
+      <p class="nav-title">القائمة الرئيسية</p>
+      <a href="dashboard.html"><span class="nav-icon">⌂</span> الرئيسية</a>
+      <a href="community.html"><span class="nav-icon">◉</span> المجتمع</a>
+      <a href="library.html"><span class="nav-icon">▤</span> المكتبة</a>
+      <a href="groups.html"><span class="nav-icon">♧</span> مجموعات الدراسة</a>
+      <a href="discover.html"><span class="nav-icon">⌕</span> اكتشف الطلاب</a>
+
+      <p class="nav-title">مساحتي الشخصية</p>
+      <a href="journey.html"><span class="nav-icon">◇</span> رحلتي</a>
+      <a href="profile.html"><span class="nav-icon">♙</span> الملف الشخصي</a>
+      <a href="messages.html"><span class="nav-icon">✉</span> الرسائل</a>
+      <a href="notifications.html"><span class="nav-icon">♢</span> الإشعارات</a>
+
+      <p class="nav-title">الحساب</p>
+      <a class="active" href="settings.html"><span class="nav-icon">⚙</span> الإعدادات</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="upgrade-card">
+        <div class="upgrade-icon">✦</div>
+        <strong>طموحك يستحق الأفضل</strong>
+        <p>اجعل تجربتك في ASPIRE NATION تناسب أهدافك.</p>
+      </div>
+      <a href="help.html" class="help-link">؟ المساعدة والدعم</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="menu-button" id="menuButton">☰</button>
+        <div>
+          <span class="breadcrumb">الحساب /</span>
+          <strong>الإعدادات والخصوصية</strong>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <div class="top-user">
+          <div class="top-avatar">N</div>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">تحكم في تجربتك</span>
+          <h1>الإعدادات <span>✦</span></h1>
+          <p>خصص حسابك، وتحكم في خصوصيتك وطريقة استخدامك للمنصة.</p>
+        </div>
+        <div class="heading-symbol">⚙</div>
+      </div>
+
+      <div class="settings-layout">
+
+        <aside class="settings-menu">
+          <h3>إعدادات الحساب</h3>
+          <button class="setting-nav active" data-section="account">
+            <span>♙</span> الحساب الشخصي
+          </button>
+          <button class="setting-nav" data-section="privacy">
+            <span>◈</span> الخصوصية
+          </button>
+          <button class="setting-nav" data-section="notifications">
+            <span>♢</span> الإشعارات
+          </button>
+          <button class="setting-nav" data-section="appearance">
+            <span>◐</span> المظهر واللغة
+          </button>
+          <button class="setting-nav" data-section="security">
+            <span>♧</span> الأمان
+          </button>
+          <button class="setting-nav" data-section="accountActions">
+            <span>⚠</span> إدارة الحساب
+          </button>
+        </aside>
+
+        <div class="settings-content">
+
+          <!-- الحساب الشخصي -->
+          <section class="settings-section active" id="account">
+            <div class="section-heading">
+              <div>
+                <h2>الحساب الشخصي</h2>
+                <p>إدارة معلوماتك الأساسية التي تظهر في حسابك.</p>
+              </div>
+              <span class="section-icon">♙</span>
+            </div>
+
+            <div class="profile-preview">
+              <div class="profile-avatar">N</div>
+              <div>
+                <strong>الصورة الشخصية</strong>
+                <p>يمكنك اختيار صورة جديدة لحسابك.</p>
+              </div>
+              <label class="upload-button">
+                تغيير الصورة
+                <input type="file" id="profileImage" accept="image/*" hidden>
+              </label>
+            </div>
+            <img id="imagePreview" class="image-preview" alt="معاينة الصورة" hidden>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">الاسم الكامل</label>
+                <input id="fullName" type="text" value="نورهان نادر عباس">
+              </div>
+              <div class="field">
+                <label for="displayName">الاسم الظاهر</label>
+                <input id="displayName" type="text" value="نورهان">
+              </div>
+              <div class="field">
+                <label for="university">الجامعة / المعهد</label>
+                <input id="university" type="text" placeholder="اكتبي اسم الجامعة">
+              </div>
+              <div class="field">
+                <label for="college">الكلية / التخصص</label>
+                <input id="college" type="text" placeholder="مثال: كلية الهندسة">
+              </div>
+              <div class="field">
+                <label for="studyYear">السنة الدراسية</label>
+                <select id="studyYear">
+                  <option value="">اختاري السنة</option>
+                  <option>الفرقة الأولى</option>
+                  <option selected>الفرقة الثانية</option>
+                  <option>الفرقة الثالثة</option>
+                  <option>الفرقة الرابعة</option>
+                  <option>خريج</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="email">البريد الإلكتروني</label>
+                <input id="email" type="email" placeholder="example@email.com">
+              </div>
+            </div>
+
+            <div class="field full-field">
+              <label for="bio">نبذة تعريفية</label>
+              <textarea id="bio" rows="4" placeholder="اكتبي نبذة قصيرة عن نفسك وأهدافك..."></textarea>
+            </div>
+          </section>
+
+          <!-- الخصوصية -->
+          <section class="settings-section" id="privacy">
+            <div class="section-heading">
+              <div>
+                <h2>الخصوصية</h2>
+                <p>اختاري ما يمكن للآخرين رؤيته والتفاعل معه.</p>
+              </div>
+              <span class="section-icon">◈</span>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>ظهور الملف الشخصي</strong>
+                <p>السماح للطلاب بالعثور على ملفك الشخصي.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="profileVisible" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>إظهار الجامعة والتخصص</strong>
+                <p>عرض بياناتك الدراسية للطلاب الآخرين.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="showEducation" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>السماح بالرسائل</strong>
+                <p>السماح للطلاب بإرسال رسائل إليك.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="allowMessages" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>إظهار حالة الاتصال</strong>
+                <p>السماح للآخرين برؤية أنك متصل الآن.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="showOnline" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>السماح بمتابعتي</strong>
+                <p>السماح للطلاب بمتابعة حسابك.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="allowFollow" checked>
+                <span></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- الإشعارات -->
+          <section class="settings-section" id="notifications">
+            <div class="section-heading">
+              <div>
+                <h2>إعدادات الإشعارات</h2>
+                <p>تحكمي في أنواع التنبيهات التي ترغبين في استقبالها.</p>
+              </div>
+              <span class="section-icon">♢</span>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>إشعارات التفاعلات</strong>
+                <p>الإعجابات والتعليقات والإشارات إليك.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="socialAlerts" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>إشعارات الدراسة</strong>
+                <p>المجموعات والمواد والأسئلة والإجابات.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="studyAlerts" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>إشعارات الرسائل</strong>
+                <p>التنبيه عند وصول رسالة جديدة.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="messageAlerts" checked>
+                <span></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>تحديثات المنصة</strong>
+                <p>الأخبار والخصائص والتحديثات الجديدة.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="systemAlerts">
+                <span></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- المظهر واللغة -->
+          <section class="settings-section" id="appearance">
+            <div class="section-heading">
+              <div>
+                <h2>المظهر واللغة</h2>
+                <p>اختاري الشكل واللغة المناسبة لتجربتك.</p>
+              </div>
+              <span class="section-icon">◐</span>
+            </div>
+
+            <div class="field">
+              <label>مظهر المنصة</label>
+              <div class="theme-options">
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="light" checked>
+                  <span class="theme-preview light-preview">☀</span>
+                  <strong>فاتح</strong>
+                </label>
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="dark">
+                  <span class="theme-preview dark-preview">☾</span>
+                  <strong>داكن</strong>
+                </label>
+              </div>
+            </div>
+
+            <div class="field language-field">
+              <label for="language">لغة المنصة</label>
+              <select id="language">
+                <option value="ar" selected>العربية</option>
+                <option value="en">English</option>
+              </select>
+              <small>اختيار اللغة الإنجليزية سيُحفظ كتفضيل، أما ترجمة كل الواجهات فتُضاف عند تجهيز دعم اللغات.</small>
+            </div>
+          </section>
+
+          <!-- الأمان -->
+          <section class="settings-section" id="security">
+            <div class="section-heading">
+              <div>
+                <h2>الأمان</h2>
+                <p>حافظي على أمان حسابك ومعلومات تسجيل الدخول.</p>
+              </div>
+              <span class="section-icon">♧</span>
+            </div>
+
+            <div class="security-notice">
+              <span>!</span>
+              <div>
+                <strong>حماية حسابك مهمة</strong>
+                <p>استخدمي كلمة مرور قوية ولا تشاركيها مع أي شخص.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="currentPassword">كلمة المرور الحالية</label>
+              <input id="currentPassword" type="password" placeholder="أدخلي كلمة المرور الحالية">
+            </div>
+            <div class="field">
+              <label for="newPassword">كلمة المرور الجديدة</label>
+              <input id="newPassword" type="password" placeholder="أدخلي كلمة المرور الجديدة">
+            </div>
+            <div class="field">
+              <label for="confirmPassword">تأكيد كلمة المرور الجديدة</label>
+              <input id="confirmPassword" type="password" placeholder="أعيدي كتابة كلمة المرور الجديدة">
+            </div>
+
+            <button class="secondary-action" id="changePasswordBtn">تجربة تغيير كلمة المرور</button>
+            <p class="security-note">هذه واجهة تجريبية فقط؛ لا يتم تغيير كلمة مرور حقيقية دون نظام تسجيل دخول آمن.</p>
+          </section>
+
+          <!-- إدارة الحساب -->
+          <section class="settings-section" id="accountActions">
+            <div class="section-heading">
+              <div>
+                <h2>إدارة الحساب</h2>
+                <p>إجراءات تخص حسابك وإعداداتك المحفوظة.</p>
+              </div>
+              <span class="section-icon">⚠</span>
+            </div>
+
+            <div class="danger-card">
+              <div>
+                <strong>إعادة ضبط الإعدادات</strong>
+                <p>إرجاع تفضيلات هذه الصفحة إلى القيم الافتراضية.</p>
+              </div>
+              <button class="secondary-action" id="resetSettingsBtn">إعادة الضبط</button>
+            </div>
+
+            <div class="danger-card delete-card">
+              <div>
+                <strong>تسجيل الخروج</strong>
+                <p>الخروج من هذه النسخة التجريبية على هذا الجهاز.</p>
+              </div>
+              <button class="danger-button" id="logoutBtn">تسجيل الخروج</button>
+            </div>
+
+            <div class="account-warning">
+              <strong>تنبيه</strong>
+              <p>لا يوجد حذف حساب حقيقي في هذه النسخة. سيتم تنفيذ إدارة الحسابات الفعلية بعد ربط المنصة بنظام المستخدمين.</p>
+            </div>
+          </section>
+
+          <div class="save-bar">
+            <span id="saveStatus">لديك إعدادات يمكنك تخصيصها.</span>
+            <div>
+              <button class="cancel-button" id="cancelBtn">إلغاء التعديلات</button>
+              <button class="save-button" id="saveBtn">حفظ التغييرات</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <strong>ASPIRE NATION</strong>
+        <span>Where Ambition Meets Knowledge.</span>
+      </footer>
+
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script src="settings.js"></script>
+</body>
+</html>
