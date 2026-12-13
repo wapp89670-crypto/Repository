@@ -300,4 +300,29 @@ document.addEventListener("DOMContentLoaded", async function () {
     console.error("Community error:", error);
   }
 });
-  
+  // =====================================
+// COMMUNITY - إزالة البيانات التجريبية
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // إزالة المنشورات التجريبية
+  const postsContainer = document.getElementById("postsContainer");
+
+  if (postsContainer) {
+    postsContainer.replaceChildren();
+  }
+
+  // تصفير أعداد مساحة المجتمع
+  document.querySelectorAll(".community-stats strong, .community-stats h3")
+    .forEach(el => {
+      if (/^\d+$/.test(el.textContent.trim())) {
+        el.textContent = "0";
+      }
+    });
+
+  // إزالة المواضيع الرائجة التجريبية
+  document.querySelectorAll(".trending-topics .topic, .trending-topics .trend-item")
+    .forEach(el => el.remove());
+
+});
