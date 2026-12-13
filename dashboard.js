@@ -167,3 +167,60 @@
   const viewAll = document.querySelector(".feed-section .text-btn");
   if (viewAll) viewAll.onclick = () => window.location.href = "community.html";
 });
+
+// =====================================
+// ASPIRE NATION - بيانات المستخدم الحقيقية
+// =====================================
+document.addEventListener("DOMContentLoaded", async function () {
+  try {
+    const { data: { session }, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const user = session.user;
+    const fullName =
+      user.user_metadata?.full_name ||
+      user.email?.split("@")[0] ||
+      "عضو جديد";
+
+    // إظهار اسم المستخدم الحقيقي
+    const profileName = document.querySelector(".profile-mini strong");
+    const welcomeName = document.querySelector(".welcome-card h1");
+    const profileAvatar = document.querySelector(".profile-mini .avatar");
+    const topAvatar = document.querySelector(".top-avatar");
+
+    if (profileName) profileName.textContent = "مرحباً، " + fullName;
+    if (welcomeName) welcomeName.textContent = "أهلاً بعودتك، " + fullName;
+
+    const firstLetter = fullName.trim().charAt(0);
+    if (profileAvatar) profileAvatar.textContent = firstLetter;
+    if (topAvatar) topAvatar.textContent = firstLetter;
+
+    // إخفاء المنشورات التجريبية
+    const posts = document.getElementById("postsContainer");
+    if (posts) posts.replaceChildren();
+
+    // تصفير الإحصائيات التجريبية
+    document.querySelectorAll(".stats-grid .stat-card strong")
+      .forEach(item => item.textContent = "0");
+
+    // إخفاء المجموعات المقترحة التجريبية
+    document.querySelectorAll("#groups .suggestion")
+      .forEach(item => item.remove());
+
+    // تصفير التقدم التجريبي
+    const progressText = document.querySelector("#journey .progress-info span");
+    const progressFill = document.querySelector("#journey .progress-fill");
+
+    if (progressText) progressText.textContent = "0%";
+    if (progressFill) progressFill.style.width = "0%";
+
+  } catch (error) {
+    console.error("Dashboard error:", error);
+  }
+});
