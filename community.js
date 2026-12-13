@@ -252,6 +252,52 @@ if (deleteButton) {
   }
 
   updatePostCount();
-});
+})
 
+// =====================================
+// ASPIRE NATION - COMMUNITY USER DATA
+// =====================================
+
+document.addEventListener("DOMContentLoaded", async function () {
+  try {
+    const { data: { session }, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const user = session.user;
+
+    const fullName =
+      user.user_metadata?.full_name ||
+      user.email?.split("@")[0] ||
+      "عضو جديد";
+
+    // إظهار اسم المستخدم
+    document.querySelectorAll(".profile-mini strong").forEach(el => {
+      el.textContent = "مرحباً، " + fullName;
+    });
+
+    document.querySelectorAll(".top-avatar, .profile-mini .avatar").forEach(el => {
+      el.textContent = fullName.trim().charAt(0);
+    });
+
+    // إخفاء المنشورات التجريبية
+    const posts = document.getElementById("postsContainer");
+
+    if (posts) {
+      posts.replaceChildren();
+
+      const emptyMessage = document.createElement("p");
+      emptyMessage.textContent = "لا توجد منشورات حتى الآن. كن أول من يشارك!";
+      posts.appendChild(emptyMessage);
+    }
+
+  } catch (error) {
+    console.error("Community error:", error);
+  }
+});
   
