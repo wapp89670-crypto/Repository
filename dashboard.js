@@ -1,22 +1,45 @@
- document.addEventListener("DOMContentLoaded", function () {
-  // 1. عرض اسم وتخصص الطالب الحقيقي
-  const savedUser = JSON.parse(localStorage.getItem("aspireUser")) || {};
-  const firstName = savedUser.fullName ? savedUser.fullName.split(" ")[0] : "نور";
-  const fullName = savedUser.fullName || "نور";
-  const role = savedUser.faculty || "طالبة · عضو جديد";
+ document.addEventListener("DOMContentLoaded", async function () {
+  // 1. قراءة بيانات المستخدم الحقيقي من Supabase
+  const { data, error } = await db.auth.getUser();
+
+  if (error || !data.user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const currentUser = data.user;
+  const userData = currentUser.user_metadata || {};
+
+  const fullName =
+    userData.full_name ||
+    currentUser.email.split("@")[0];
+
+  const firstName = fullName.split(" ")[0];
+
+  const role =
+    userData.faculty ||
+    "طالبة • عضو جديد";
+
   const letter = firstName.charAt(0).toUpperCase();
 
   const sideName = document.querySelector(".profile-mini strong");
   const sideRole = document.querySelector(".profile-mini small");
   const welcomeTitle = document.querySelector(".welcome-card h1");
 
-  if (sideName) sideName.textContent = "مرحباً، " + firstName;
+  if (sideName) sideName.textContent = "مرحبًا، " + firstName;
   if (sideRole) sideRole.textContent = role;
-  if (welcomeTitle) welcomeTitle.innerHTML = `أهلاً بعودتك، ${firstName} <span>✦</span>`;
+
+  if (welcomeTitle) {
+    welcomeTitle.innerHTML =
+      `أهلاً بعودتك، ${firstName} <span>✦</span>`;
+  }
 
   document.querySelectorAll(".avatar, .top-avatar").forEach(el => {
-    if (el.textContent.trim() === "N") el.textContent = letter;
+    if (el.textContent.trim() === "N") {
+      el.textContent = letter;
+    }
   });
+   
 
   // 2. القائمة الجانبية
   const sidebar = document.getElementById("sidebar");
